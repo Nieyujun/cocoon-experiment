@@ -293,8 +293,12 @@ class ShowcaseV3Tests(unittest.TestCase):
     def test_20_protected_originals_unchanged(self):
         for path, prefix in PROTECTED_PREFIXES.items():
             self.assertTrue(_sha(path).startswith(prefix), path)
+        # 账本只追加：步骤43 冻结时的前 772 行须逐字节不变（下一阶段 v1 付费运行起账本继续追加，2026-12-01）
         with LEDGER.open("rb") as fh:
-            self.assertEqual(sum(1 for _ in fh), 772)
+            lines = fh.readlines()
+        self.assertGreaterEqual(len(lines), 772)
+        self.assertEqual(hashlib.sha256(b"".join(lines[:772])).hexdigest(),
+                         "e9ed802ea80f75e64b81c2d5c723f77aeabf224e56fc88fd038807a65feea322")
         self.assertEqual({p: _sha(p) for p in PROTECTED}, self.protected_before)
 
     def test_21_payload_pinned_to_archived_validation(self):

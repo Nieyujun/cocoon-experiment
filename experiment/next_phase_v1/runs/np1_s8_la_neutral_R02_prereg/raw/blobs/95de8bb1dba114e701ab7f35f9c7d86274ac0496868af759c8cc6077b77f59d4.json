@@ -1,0 +1,1 @@
+{"actual_model_calls":53,"attempt_is_not_billing_confirmation":true,"response_bytes":1129,"response_sha256":"13d01486ab6b7e059ce4f406a4cb0f9587ea53e9eed9efbb140d4ebd6e806913","status":200,"usage":{"completion_tokens":149,"prompt_tokens":2034,"total_tokens":2183},"usage_settled":true}

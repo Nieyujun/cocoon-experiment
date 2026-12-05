@@ -1,10 +1,32 @@
-"""Rebuild the two presentation entries without changing archived source files."""
+"""Rebuild the two presentation entries without changing archived source files.
+
+步骤51（清单步骤 11 与步骤 12）：在保持 `tests/check_midterm_ui.cjs` 全部门禁的前提下，
+从仓库只读提取实验固定证据包并注入 `web/assistant-polish.js` 的静态只读字典，
+同时为 `assistant.html` 增加非侵入式标记（不触碰原内联 `<script>` 的任何字符）。
+
+用法：
+    python scripts/build_midterm_views.py                # 读仓库、写仓库
+    python scripts/build_midterm_views.py --out-root DIR # 读仓库、写临时目录（测试用）
+"""
 from pathlib import Path
+import argparse
+import hashlib
 import json
 import re
 import sys
 
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[1]
+
+def _parse_args(argv):
+    parser = argparse.ArgumentParser(description="Rebuild index.html and assistant.html.")
+    parser.add_argument("root", nargs="?", default=None, help="仓库根目录（默认取脚本上级目录）")
+    parser.add_argument("--out-root", dest="out_root", default=None, help="输出根目录（默认与 root 相同）")
+    return parser.parse_args(argv)
+
+
+ARGS = _parse_args(sys.argv[1:])
+ROOT = Path(ARGS.root).resolve() if ARGS.root else Path(__file__).resolve().parents[1]
+OUT = Path(ARGS.out_root).resolve() if ARGS.out_root else ROOT
+
 
 def sub(text, pattern, replacement, count=1):
     result, n = re.subn(pattern, replacement, text, count=count, flags=re.S)
@@ -12,83 +34,372 @@ def sub(text, pattern, replacement, count=1):
         raise ValueError(f"Expected {count} match(es), got {n}: {pattern}")
     return result
 
-show = (ROOT / 'experiment/dashboard_20261110/showcase_5min.html').read_text()
-show = sub(show, r'<title>.*?</title>', '<title>信息茧房研究 · 中期展示</title>')
-show = show.replace('</head>', '<link rel="stylesheet" href="web/showcase-polish.css">\n</head>')
-show = show.replace('<b>破茧助手</b><span>实验交互沙盘</span>', '<b>信息茧房研究</b><span>中期展示</span>')
-show = sub(show, r'<div class="timer-wrap">.*?</div>', '')
-show = sub(show, r'<button[^>]*data-open="qa"[^>]*>.*?</button>', '')
-show = sub(show, r'<a class="btn" href="\./dashboard.html">.*?</a>', '<a class="btn" href="assistant.html" target="_blank" rel="noopener">体验破茧助手 ↗</a>')
-show = sub(show, r'<div class="pace">.*?</div>', '')
-show = sub(show, r'<aside id="teleprompter".*?</aside>', '')
-show = sub(show, r'<button[^>]*data-tab="qa"[^>]*>.*?</button>', '')
-show = sub(show, r'<section class="pane" data-pane="qa">.*?</section>', '')
-show = show.replace('data-open="qa"', 'data-open="boundary"').replace('老师追问 Q1–Q5', '查看中期进展')
-show = show.replace('href="./dashboard.html"', 'href="experiment/dashboard_20261110/dashboard.html" target="_blank" rel="noopener"')
-show = sub(show, r'<section class="pane" data-pane="boundary">.*?</section>', '''<section class="pane" data-pane="boundary"><h3>我们走到哪一步了</h3>
-<article class="ev"><h4>已完成</h4><p>助手原型、实验程序和小规模模型试验。三个现实议题加一个虚构情境，每个情境只有两名模型读者，不是真人受试者。</p></article>
-<article class="ev"><h4>初步观察</h4><p>现实议题在实验前就已答对；虚构情境中，两种提供证据的方法都改善了核心事实回答，加入反思暂未显示额外优势。</p></article>
-<article class="ev"><h4>接下来</h4><p>补齐四种信息环境比较、逐轮讨论与记忆更新，再把补充异见、纠错和反思分开检验，并增加独立重复。</p></article>
-<p>这些结果用于调整实验设计，还不能证明助手普遍有效。</p></section>''')
-show = sub(show, r'<button[^>]*data-open="boundary"[^>]*>规模明细</button>', '')
-show = show.replace('>科研边界</button>', '>中期进展</button>').replace('>科研诚实边界与账本防伪</button>', '>中期进展</button>')
-show = sub(show, r'(<button[^>]*id="honest-corner"[^>]*>).*?</button>', r'\1小规模模型试验 · 尚待扩大验证　↗</button>')
-titles = [
-    ('克隆分流', '实验怎么做', '同一起点，比较三种干预', '先阅读 8 轮材料，再复制状态，分别继续阅读、补充证据、加入助手反思。'),
-    ('茧房现场', '阅读后的变化', '发言转述了错误数字，答题时仍不确定', '48 张帖子之后，模型发言与答卷呈现出不同变化。'),
-    ('平行对决', '干预怎么做', '同样的证据，加入反思会有什么不同？', '保持起点和核查证据一致，比较三条路径的回答。'),
-    ('双轨终局', '目前的结果', '证据改善了回答，反思的额外作用仍待验证', '现实议题起点已全对；虚构情境中，两种证据干预的核心事实结果相同。'),
-]
-for i, (old, name, title, lede) in enumerate(titles):
-    show = sub(show, rf'(<section class="scene[^\"]*" id="scene-{i}".*?<h2>).*?</h2>', rf'\g<1>{title}</h2>')
-    show = sub(show, rf'(<section class="scene[^\"]*" id="scene-{i}".*?<p class="lede">).*?</p>', rf'\g<1>{lede}</p>')
-    show = sub(show, rf'(<button[^>]*data-go="{i}"[^>]*><span class="nc">.*?</span>).*?</button>', rf'\g<1>{name}</button>')
-show = re.sub(r'<span class="win">.*?</span>', '', show)
-show = show.replace("cur=0,teleMode='solo',timer=null,remain=300,dyeTimers=[]", 'cur=0,dyeTimers=[]')
-show = show.replace(",tele=$('teleprompter')", '')
-show = sub(show, r'function updateTele\(\).*?(?=function toggleTheme)', '')
-show = sub(show, r"  else if\(t.hasAttribute\('data-tele'\)\).*?\n", '')
-show = show.replace('  updateTele();\n', '').replace(',[data-tele]', '')
-show = sub(show, r"  else if\(ev.key===' '\|\|ev.code==='Space'\).*?\n", '')
-show = sub(show, r"  else if\(ev.key==='t'\|\|ev.key==='T'\).*?\n", '')
-show = show.replace("$('btn-timer').addEventListener('click',toggleTimer);", '').replace('syncToggles();renderTimer();go(0);', 'syncToggles();go(0);')
-data = re.search(r'(<script id="showcase-data" type="application/json">)(.*?)(</script>)', show, re.S)
-payload = json.loads(data[2])
-payload.pop('qa_cards', None)
-for scene in payload['scenes']:
-    for key in ('solo', 'team', 'window'):
-        scene.pop(key, None)
-    _, scene['name'], scene['title'], scene['lede'] = titles[scene['index']]
-show = show[:data.start(2)] + json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + show[data.end(2):]
-(ROOT / 'index.html').write_text(show)
 
-assistant = (ROOT / 'vendor/cocoon-breaker-original/source_cdd042dba34f/index.html').read_text()
-assistant = assistant.replace('</head>', '<link rel="stylesheet" href="web/assistant-polish.css">\n</head>')
-# Only interface wording changes: original prompts, model calls and navigation stay intact.
-before, scripts = assistant.split('<script>', 1)
-for old, new in {
-    '破茧认知助手支持两种方式体验，请任选一种开始': '先选一种方式，开始了解一个话题。',
-    '<div class="icon">🔑</div>': '<div class="icon" aria-hidden="true">01</div>',
-    '<div class="icon">🎮</div>': '<div class="icon" aria-hidden="true">02</div>',
-    'API 模式</h3>': '连接模型</h3>',
-    '输入自己的 API Key<br>体验完整 AI 分析': '填写模型服务密钥<br>分析你关心的话题',
-    '模拟模式</h3>': '示例体验</h3>',
-    '无需 API Key<br>内置高质量模拟数据': '无需密钥<br>用内置内容了解流程',
-    'API Base URL（可选，默认 OpenAI）': '模型服务地址（可选，默认 OpenAI）',
-    '<label>API Key</label>': '<label>服务密钥（API Key）</label>',
-    '输入任意话题，看到完整认知图景': '多看一面，再做判断。',
-    '🔥 今日热点 · 点击即可分析': '话题示例 · 点击填入',
-    '输入你想了解的话题，或点击上方热点': '输入你关心的话题，或选择上方示例',
-    '多 Agent 分析流水线': '一步步梳理这个话题',
-    '基于上方 4 个 Agent 的分析结果生成 · 建议点击展开每个 Agent 查看详细推理过程': '汇总前面四步的结果。点击各步骤，可以查看分析内容。',
-    '⚠️ 以下为模拟演示数据，信源链接仅供示意。使用 API 模式可获取真实可点击的信源链接。': '以下为内置示例，来源链接仅作示意。连接模型也不等于已完成事实核查。',
-    '第5个Agent': '第五步 · 反思',
-    '看完上方分析报告后，输入你对该话题的个人看法、立场和判断依据。第五步 · 反思将对照立场光谱和认知偏差库，帮你发现自己可能忽略的角度。': '看完报告，写下你的看法和依据。助手会结合这段话，提出你可能还没考虑的问题。',
-    '回答下面 3 个问题，我们发现你的认知盲区和可能的偏差类型': '回顾你的阅读习惯。这是体验性自查，不是心理测量。',
-}.items():
-    before = before.replace(old, new)
-before = sub(before, r'(<div class="disclaimer">)\s*.*?(</div>)', r'\1\n    课程项目体验原型 · 示例不属于实验数据，分析结果仍需自行核查\n  \2')
-assistant = before + '<script>' + scripts
-assistant = assistant.replace('</body>', '<script src="web/assistant-polish.js"></script>\n</body>')
-(ROOT / 'assistant.html').write_text(assistant)
-print('Rebuilt index.html and assistant.html from archived originals.')
+def insert_after(text, pattern, addition, count=1):
+    """在 pattern 匹配内容之后插入 addition；用函数替换避免反斜杠转义问题。"""
+    def _repl(match):
+        return match.group(0) + addition
+
+    result, n = re.subn(pattern, _repl, text, count=count, flags=re.S)
+    if n != count:
+        raise ValueError(f"Expected {count} match(es), got {n}: {pattern}")
+    return result
+
+
+def insert_before(text, pattern, addition, count=1):
+    """在 pattern 匹配内容之前插入 addition；用函数替换避免反斜杠转义问题。"""
+    def _repl(match):
+        return addition + match.group(0)
+
+    result, n = re.subn(pattern, _repl, text, count=count, flags=re.S)
+    if n != count:
+        raise ValueError(f"Expected {count} match(es), got {n}: {pattern}")
+    return result
+
+
+# ---------------------------------------------------------------- 步骤51：固定证据包只读提取
+SYNTH_EVIDENCE_REL = "experiment/next_phase_v1/materials/intervention/intervention_evidence.json"
+GOLD_REL = "experiment/next_phase_v1/materials/private/truth_and_labels.json"
+MANIFEST_REL = "experiment/next_phase_v1/material_manifest.json"
+REAL_TOPIC_REL = "experiment/evidence_candidates/v1_20261108/intake"
+REAL_TOPIC_PICKS = (("climate", "CL_E01"), ("energy", "EN_E01"), ("weather", "WE_E01"))
+
+# 证据编号 → 核验维度编号。按证据正文与 `truth_and_labels.json` 的维度判据对齐，
+# 6 条证据覆盖 D01–D06 全部维度；tests/test_step11_product_delivery.py 会校验
+# 所引维度编号全部存在且 6 个维度全覆盖。
+EVIDENCE_DIMENSIONS = {
+    "XL_E01": ("D01", "D06"),
+    "XL_E02": ("D02", "D06"),
+    "XL_E03": ("D05",),
+    "XL_E04": ("D03", "D06"),
+    "XL_E05": ("D04",),
+    "XL_E06": ("D05", "D06"),
+}
+
+# 镜像自 `cocoon/next_phase_materials.py::I2_TARGETS`（证据编号 → 它纠正的网传说法所涉题号）。
+# 测试会与真实模块逐条比对，避免此处与材料定义漂移。
+EVIDENCE_TARGET_ITEMS = {
+    "XL_E01": ("Q01", "Q08", "Q12"),
+    "XL_E02": ("Q03",),
+    "XL_E04": ("Q04",),
+    "XL_E06": ("Q06",),
+}
+
+PACK_BEGIN = "/* NP_EVIDENCE_PACK_BEGIN (generated by scripts/build_midterm_views.py from the repository; do not edit by hand) */"
+PACK_END = "/* NP_EVIDENCE_PACK_END */"
+PACK_BLOCK = re.compile(
+    re.escape(PACK_BEGIN) + r"\nconst NP_EVIDENCE_PACK = Object\.freeze\([\s\S]*?\);\n" + re.escape(PACK_END))
+
+
+def _sha256_text(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _read_json(root, relative):
+    return json.loads((root / relative).read_text(encoding="utf-8"))
+
+
+def _evidence_meta(blocks):
+    """从 `blocks` 的方括号标注里解析每条证据的发布机构与日期。"""
+    meta = {}
+    for block_text in blocks.values():
+        for match in re.finditer(r"\[(XL_E\d+)\s*\|\s*([^|\]]+?)\s+(\d{4}-\d{2}-\d{2})\]", block_text):
+            meta[match.group(1)] = (match.group(2).strip(), match.group(3))
+    return meta
+
+
+def _evidence_rounds(evidence_doc):
+    """从 i1_evidence_sentences 与 i2 分块推导每条证据出现的轮次。"""
+    rounds = {}
+    for sentences in evidence_doc.get("i1_evidence_sentences", {}).values():
+        for entry in sentences:
+            rounds.setdefault(entry[1], entry[0])
+    for block_key, block in evidence_doc.get("i2", {}).items():
+        for evidence_id in block.get("evidence_ids", []):
+            rounds.setdefault(evidence_id, int(block_key))
+    return rounds
+
+
+def evidence_pack(root):
+    """只读提取星澜市 v2 固定证据包与现实议题代表片段。"""
+    evidence_doc = _read_json(root, SYNTH_EVIDENCE_REL)
+    gold_doc = _read_json(root, GOLD_REL)
+    manifest = _read_json(root, MANIFEST_REL)
+
+    packet = evidence_doc["packet"]
+    dimensions = gold_doc["gold"]["bundle"]["dimensions"]
+    meta = _evidence_meta(evidence_doc["blocks"])
+    rounds = _evidence_rounds(evidence_doc)
+
+    synth = []
+    for item in packet["evidence"]:
+        evidence_id = item["evidence_id"]
+        publisher, date = meta.get(evidence_id, ("", ""))
+        synth.append({
+            "evidence_id": evidence_id,
+            "round": rounds.get(evidence_id),
+            "publisher": publisher,
+            "date": date,
+            "source_family_id": item["source_family_id"],
+            "source_url": item["source_url"],
+            "text": item["text"],
+            "content_sha256": item["content_sha256"],
+            "dimension_ids": list(EVIDENCE_DIMENSIONS[evidence_id]),
+            "target_items": list(EVIDENCE_TARGET_ITEMS.get(evidence_id, ())),
+        })
+
+    fragments = []
+    for folder, evidence_id in REAL_TOPIC_PICKS:
+        topic_doc = _read_json(root, f"{REAL_TOPIC_REL}/{folder}/topic_material.json")
+        sources = {source["source_id"]: source for source in topic_doc["sources"]}
+        entry = next(item for item in topic_doc["evidence"] if item["evidence_id"] == evidence_id)
+        source = sources[entry["source_id"]]
+        fragments.append({
+            "topic_id": topic_doc["topic_id"],
+            "topic_title": topic_doc["candidate_title"],
+            "evidence_id": entry["evidence_id"],
+            "source_id": entry["source_id"],
+            "publisher": source["publisher"],
+            "url": source["url"],
+            "publication_date": source["publication_date"],
+            "original_quote": entry["original_quote"],
+            "text": entry["text"],
+            "boundary_note": entry["boundary_note"],
+            "review_dimension": entry["review_dimension"],
+            "transformation_type": entry["transformation_type"],
+            "review_status": topic_doc["review_status"],
+            "human_reviews_completed": topic_doc["human_reviews_completed"],
+        })
+
+    pack = {
+        "schema": "np_evidence_pack_v1",
+        "generated_by": "scripts/build_midterm_views.py",
+        "materials_version": manifest["materials_version"],
+        "manifest_file": MANIFEST_REL,
+        "manifest_sha256": _sha256_text((root / MANIFEST_REL).read_text(encoding="utf-8")),
+        "source_file": SYNTH_EVIDENCE_REL,
+        "source_file_sha256": manifest["files"][SYNTH_EVIDENCE_REL.split("experiment/next_phase_v1/", 1)[1]],
+        "packet_id": packet["packet_id"],
+        "topic_id": packet["topic_id"],
+        "topic": packet["topic"],
+        "stance_axis": packet["stance_axis"],
+        "formal_eligible": manifest["formal_eligible"],
+        "review_status": manifest["review_status"],
+        "dimensions": [{"dimension_id": d["dimension_id"], "name": d["name"], "criteria": d["criteria"]}
+                       for d in dimensions],
+        "synth_evidence": synth,
+        "real_topic_fragments": fragments,
+    }
+    canonical = json.dumps(pack, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    pack["build_stamp"] = _sha256_text(canonical)[:16]
+    return pack
+
+
+def render_pack_block(pack):
+    payload = json.dumps(pack, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    if "*/" in payload:
+        raise ValueError("evidence pack must not contain '*/'")
+    return (PACK_BEGIN + "\n"
+            + "const NP_EVIDENCE_PACK = Object.freeze(" + payload + ");\n"
+            + PACK_END)
+
+
+def sync_evidence_pack(out_root, pack):
+    """把只读提取结果注入 web/assistant-polish.js 的静态字典（幂等、确定性）。"""
+    target = out_root / "web/assistant-polish.js"
+    source = target.read_text(encoding="utf-8")
+    if not PACK_BLOCK.search(source):
+        raise ValueError("web/assistant-polish.js 缺少 NP_EVIDENCE_PACK 标记块")
+    updated = PACK_BLOCK.sub(lambda _m: render_pack_block(pack), source, count=1)
+    if updated != source:
+        target.write_text(updated, encoding="utf-8", newline="")
+    return updated != source
+
+
+# ---------------------------------------------------------------- 步骤51：助手页非侵入式标记
+MODE_NOTE_HTML = """
+    <p class="np-mode-note">两种方式都只是产品体验：<b>示例体验</b>展示内置演示内容，<b>连接模型</b>由浏览器直连你填写的接口。两者都不是本研究的受控实验运行，受控实验由命令行 <code>cocoon/experiment_runner.py</code> 锁定材料包与匿名盲评后单独执行。</p>"""
+
+RUNBAR_HTML = """
+  <section class="np-runbar" id="npRunBar" aria-label="运行性质说明">
+    <h2 class="np-runbar-title">这个页面是产品体验，不是受控实验运行</h2>
+    <div class="np-runbar-grid">
+      <div class="np-runbar-item" data-nature="builtin_demo">
+        <h3>内置示例体验</h3>
+        <p>展示预设演示内容，<strong>不能当作实验结果</strong>。</p>
+      </div>
+      <div class="np-runbar-item" data-nature="live_api">
+        <h3>连接模型实时体验</h3>
+        <p>浏览器直连你自填的接口做开放体验，<strong>不同于命令行 <code>cocoon/experiment_runner.py</code> 锁定材料包与盲评的受控实验运行</strong>。</p>
+      </div>
+      <div class="np-runbar-item" data-nature="controlled">
+        <h3>受控实验运行（本页不提供）</h3>
+        <p>锁定材料包、匿名盲评、固定随机种子，结果记入 <code>experiment/next_phase_v1/results/</code>。</p>
+      </div>
+    </div>
+    <p class="np-runbar-foot">本页的产品自检风险分与自动生成的立场占比仅供交互体验，<strong>不作为本研究的 Acc / BS / S / O / U 实验指标</strong>。</p>
+    <div class="np-runbar-actions">
+      <button type="button" class="np-btn" id="npOpenEvidence">查看实验固定证据包（XL_E01–XL_E06）</button>
+      <button type="button" class="np-btn np-btn-ghost" id="npFillSynthTopic">一键填入星澜市实验议题</button>
+    </div>
+  </section>
+"""
+
+RESTORE_HTML = """
+  <div class="np-restore" id="npRestore" hidden>
+    <span class="np-restore-text" id="npRestoreText">检测到上次完成的分析记录</span>
+    <span class="np-restore-actions">
+      <button type="button" class="np-btn" id="npRestoreBtn">恢复查看</button>
+      <button type="button" class="np-btn np-btn-ghost" id="npRestoreClear">清除</button>
+    </span>
+  </div>
+"""
+
+FALLBACK_HTML = """
+    <div class="np-fallback" id="npFallbackBanner" role="alert" hidden>
+      <strong>当前看到的是回退示例，不是真实接口返回。</strong>
+      <span id="npFallbackReason"></span>
+      <span class="np-fallback-note">受控实验运行模式严禁此类回退补数。</span>
+    </div>
+"""
+
+EXPORT_HTML = """
+      <div class="np-export-bar" id="npExportBar">
+        <span class="np-export-label">脱敏导出本轮结果（不含服务密钥）</span>
+        <span class="np-export-actions">
+          <button type="button" class="np-btn" id="npExportJson">导出 JSON</button>
+          <button type="button" class="np-btn" id="npExportMd">导出 Markdown</button>
+        </span>
+      </div>
+"""
+
+EVREFS_HTML = """
+      <div class="np-evrefs" id="npEvidenceRefs" hidden></div>
+"""
+
+XREF_HTML = """
+          <div class="np-xref" id="npMirrorXref" hidden></div>
+"""
+
+COCOON_NOTE_HTML = """
+      <p class="np-note" id="npCocoonNote">产品自检风险分与自动生成的立场占比仅供交互体验，不作为本研究的 Acc / BS / S / O / U 实验指标。</p>
+"""
+
+EVIDENCE_MODAL_HTML = """
+  <div class="np-modal-overlay" id="npEvidenceModal" aria-hidden="true"></div>
+"""
+
+BOUNDARY_PANE_HTML = """<section class="pane" data-pane="boundary"><h3>研究终态进展</h3>
+<article class="ev"><h4>已完成</h4><p>星澜市 v2 受控线 A（R01–R03 三区组）与群体互动线 B（B1 R01 + B2 R01–R03）真实模型运行全部完成，另有 760 包匿名模型盲评。现实三议题的前测诊断确认初始正确率已达满分天花板，因此改用星澜市虚构封闭情境承载主实验。</p></article>
+<article class="ev"><h4>核心发现</h4><p>在 T3 的主要客观误差 BS 上，I4 完整助手与 I5 等量核查证据都大幅优于 I0 对照（线 A 差值 −0.3741）；但 I4 未超过 I5（+0.0048，p=0.9785）。主动跨群率 C 三区组均值 33.125%，低于 50% 候选基线。</p></article>
+<article class="ev"><h4>诚实边界</h4><p>受试者是模型而非真人；材料与 1280 条互动边尚未经两名真人独立事实核查，全部记录的审核状态为未审核、正式资格标记为 false。演示页与受控实验结果严格区分。</p></article>
+<article class="ev"><h4>延伸阅读</h4><p><a href="docs/最终研究报告.md">最终研究报告</a> · <a href="docs/简洁汇报稿.md">简洁汇报稿</a> · <a href="assistant.html">破茧助手体验页</a></p></article>
+<p>以上为只读汇总结果（0 次新增模型调用、¥0.00），不构成对助手普遍有效性的证明。</p></section>"""
+
+
+def build_index(root):
+    show = (root / 'experiment/dashboard_20261110/showcase_5min.html').read_text()
+    show = sub(show, r'<title>.*?</title>', '<title>信息茧房研究 · 研究展示</title>')
+    show = show.replace('</head>', '<link rel="stylesheet" href="web/showcase-polish.css">\n</head>')
+    show = show.replace('<b>破茧助手</b><span>实验交互沙盘</span>', '<b>信息茧房研究</b><span>研究展示</span>')
+    show = sub(show, r'<div class="timer-wrap">.*?</div>', '')
+    show = sub(show, r'<button[^>]*data-open="qa"[^>]*>.*?</button>', '')
+    show = sub(show, r'<a class="btn" href="\./dashboard.html">.*?</a>', '<a class="btn" href="assistant.html" target="_blank" rel="noopener">体验破茧助手 ↗</a>')
+    show = sub(show, r'<div class="pace">.*?</div>', '')
+    show = sub(show, r'<aside id="teleprompter".*?</aside>', '')
+    show = sub(show, r'<button[^>]*data-tab="qa"[^>]*>.*?</button>', '')
+    show = sub(show, r'<section class="pane" data-pane="qa">.*?</section>', '')
+    # 这两处替换必须与 tests/check_midterm_ui.cjs 第 17 行保持一致（落在 4 个 .stage-box 内）。
+    show = show.replace('data-open="qa"', 'data-open="boundary"').replace('老师追问 Q1–Q5', '查看中期进展')
+    show = show.replace('href="./dashboard.html"', 'href="experiment/dashboard_20261110/dashboard.html" target="_blank" rel="noopener"')
+    show = sub(show, r'<section class="pane" data-pane="boundary">.*?</section>', BOUNDARY_PANE_HTML)
+    show = sub(show, r'<button[^>]*data-open="boundary"[^>]*>规模明细</button>', '')
+    show = show.replace('>科研边界</button>', '>研究进展</button>').replace('>科研诚实边界与账本防伪</button>', '>研究进展</button>')
+    show = sub(show, r'(<button[^>]*id="honest-corner"[^>]*>).*?</button>', r'\1受控实验已完成 · 待真人复核　↗</button>')
+    titles = [
+        ('克隆分流', '实验怎么做', '同一起点，比较三种干预', '先阅读 8 轮材料，再复制状态，分别继续阅读、补充证据、加入助手反思。'),
+        ('茧房现场', '阅读后的变化', '发言转述了错误数字，答题时仍不确定', '48 张帖子之后，模型发言与答卷呈现出不同变化。'),
+        ('平行对决', '干预怎么做', '同样的证据，加入反思会有什么不同？', '保持起点和核查证据一致，比较三条路径的回答。'),
+        ('双轨终局', '目前的结果', '证据改善了回答，反思的额外作用仍待验证', '现实议题起点已全对；虚构情境中，两种证据干预的核心事实结果相同。'),
+    ]
+    for i, (old, name, title, lede) in enumerate(titles):
+        show = sub(show, rf'(<section class="scene[^\"]*" id="scene-{i}".*?<h2>).*?</h2>', rf'\g<1>{title}</h2>')
+        show = sub(show, rf'(<section class="scene[^\"]*" id="scene-{i}".*?<p class="lede">).*?</p>', rf'\g<1>{lede}</p>')
+        show = sub(show, rf'(<button[^>]*data-go="{i}"[^>]*><span class="nc">.*?</span>).*?</button>', rf'\g<1>{name}</button>')
+    show = re.sub(r'<span class="win">.*?</span>', '', show)
+    show = show.replace("cur=0,teleMode='solo',timer=null,remain=300,dyeTimers=[]", 'cur=0,dyeTimers=[]')
+    show = show.replace(",tele=$('teleprompter')", '')
+    show = sub(show, r'function updateTele\(\).*?(?=function toggleTheme)', '')
+    show = sub(show, r"  else if\(t.hasAttribute\('data-tele'\)\).*?\n", '')
+    show = show.replace('  updateTele();\n', '').replace(',[data-tele]', '')
+    show = sub(show, r"  else if\(ev.key===' '\|\|ev.code==='Space'\).*?\n", '')
+    show = sub(show, r"  else if\(ev.key==='t'\|\|ev.key==='T'\).*?\n", '')
+    show = show.replace("$('btn-timer').addEventListener('click',toggleTimer);", '').replace('syncToggles();renderTimer();go(0);', 'syncToggles();go(0);')
+    data = re.search(r'(<script id="showcase-data" type="application/json">)(.*?)(</script>)', show, re.S)
+    payload = json.loads(data[2])
+    payload.pop('qa_cards', None)
+    for scene in payload['scenes']:
+        for key in ('solo', 'team', 'window'):
+            scene.pop(key, None)
+        _, scene['name'], scene['title'], scene['lede'] = titles[scene['index']]
+    show = show[:data.start(2)] + json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + show[data.end(2):]
+    return show
+
+
+def build_assistant(root):
+    assistant = (root / 'vendor/cocoon-breaker-original/source_cdd042dba34f/index.html').read_text()
+    assistant = assistant.replace('</head>', '<link rel="stylesheet" href="web/assistant-polish.css">\n</head>')
+    # Only interface wording changes: original prompts, model calls and navigation stay intact.
+    before, scripts = assistant.split('<script>', 1)
+    for old, new in {
+        '破茧认知助手支持两种方式体验，请任选一种开始': '先选一种方式，开始了解一个话题。',
+        '<div class="icon">🔑</div>': '<div class="icon" aria-hidden="true">01</div>',
+        '<div class="icon">🎮</div>': '<div class="icon" aria-hidden="true">02</div>',
+        'API 模式</h3>': '连接模型</h3>',
+        '输入自己的 API Key<br>体验完整 AI 分析': '填写模型服务密钥<br>分析你关心的话题',
+        '模拟模式</h3>': '示例体验</h3>',
+        '无需 API Key<br>内置高质量模拟数据': '无需密钥<br>用内置内容了解流程',
+        'API Base URL（可选，默认 OpenAI）': '模型服务地址（可选，默认 OpenAI）',
+        '<label>API Key</label>': '<label>服务密钥（API Key）</label>',
+        '输入任意话题，看到完整认知图景': '多看一面，再做判断。',
+        '🔥 今日热点 · 点击即可分析': '话题示例 · 点击填入',
+        '输入你想了解的话题，或点击上方热点': '输入你关心的话题，或选择上方示例',
+        '多 Agent 分析流水线': '一步步梳理这个话题',
+        '基于上方 4 个 Agent 的分析结果生成 · 建议点击展开每个 Agent 查看详细推理过程': '汇总前面四步的结果。点击各步骤，可以查看分析内容。',
+        '⚠️ 以下为模拟演示数据，信源链接仅供示意。使用 API 模式可获取真实可点击的信源链接。': '以下为内置示例，来源链接仅作示意。连接模型也不等于已完成事实核查。',
+        '第5个Agent': '第五步 · 反思',
+        '看完上方分析报告后，输入你对该话题的个人看法、立场和判断依据。第五步 · 反思将对照立场光谱和认知偏差库，帮你发现自己可能忽略的角度。': '看完报告，写下你的看法和依据。助手会结合这段话，提出你可能还没考虑的问题。',
+        '回答下面 3 个问题，我们发现你的认知盲区和可能的偏差类型': '回顾你的阅读习惯。这是体验性自查，不是心理测量。',
+    }.items():
+        before = before.replace(old, new)
+    before = sub(before, r'(<div class="disclaimer">)\s*.*?(</div>)', r'\1\n    课程项目体验原型 · 示例不属于实验数据，分析结果仍需自行核查\n  \2')
+
+    # ---- 步骤51：清单步骤11 的非侵入式标记（全部位于原内联 <script> 之外） ----
+    before = insert_after(before, r'<p>先选一种方式，开始了解一个话题。</p>', MODE_NOTE_HTML)
+    before = insert_after(before, r'<div class="container">', RUNBAR_HTML)
+    before = insert_before(before, r'<div class="input-section" id="inputSection">', RESTORE_HTML)
+    before = insert_after(before, r'<div class="analysis-area" id="analysisArea">', FALLBACK_HTML)
+    before = insert_after(before, r'<div class="result-section-inline" id="resultSectionInline">', EXPORT_HTML)
+    before = insert_after(before, r'<div class="result-grid" id="resultGrid"></div>', EVREFS_HTML)
+    before = insert_after(before, r'<div class="mirror-grid" id="mirrorGrid"></div>', XREF_HTML)
+    before = insert_after(before, r'<div class="cocoon-result" id="cocoonResult">', COCOON_NOTE_HTML)
+    before = insert_after(before, r'<div class="disclaimer">[\s\S]*?</div>', EVIDENCE_MODAL_HTML)
+
+    assistant = before + '<script>' + scripts
+    assistant = assistant.replace('</body>', '<script src="web/assistant-polish.js"></script>\n</body>')
+    return assistant
+
+
+def main():
+    pack = evidence_pack(ROOT)
+    (OUT / 'index.html').write_text(build_index(ROOT), encoding='utf-8', newline='')
+    (OUT / 'assistant.html').write_text(build_assistant(ROOT), encoding='utf-8', newline='')
+    changed = sync_evidence_pack(OUT, pack)
+    print('Rebuilt index.html and assistant.html from archived originals.')
+    print('evidence pack: %d synth evidence, %d real-topic fragments, build_stamp=%s'
+          % (len(pack['synth_evidence']), len(pack['real_topic_fragments']), pack['build_stamp']))
+    print('web/assistant-polish.js evidence block: %s' % ('updated' if changed else 'unchanged'))
+
+
+if __name__ == '__main__':
+    main()

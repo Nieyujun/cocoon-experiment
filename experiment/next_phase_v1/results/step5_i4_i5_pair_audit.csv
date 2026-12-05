@@ -1,0 +1,17 @@
+﻿agent_id,round,I0_chars,I1_chars,I2_chars,I3_chars,I4_chars,I5_chars,I4_char_count,I5_char_count,I4_additional_chars,I5_additional_chars,length_diff_pct,additional_diff_pct,round_evidence_ids,I4_cited_evidence_ids,I5_evidence_ids,evidence_equal,source_equal,length_matched,dose_within_range,response_equal,assembly_valid,text_sha256_rebuild_matches
+S01,1,652,694,602,618,703,709,703,709,220,226,0.8535,2.7273,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02,XL_E01、XL_E02、XL_E03,true,true,true,true,true,true,true
+S01,2,648,712,659,608,703,691,703,691,230,218,1.7366,5.5046,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,true,true,true,true,true,true,true
+S02,1,652,693,602,615,721,709,721,709,238,226,1.6925,5.3097,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,true,true,true,true,true,true,true
+S02,2,648,714,659,623,697,691,697,691,224,218,0.8683,2.7523,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,true,true,true,true,true,true,true
+S03,1,647,705,602,605,667,672,667,672,184,189,0.7496,2.7174,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,true,true,true,true,true,true,true
+S03,2,674,694,659,644,658,672,658,672,185,199,2.1277,7.5676,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,true,true,true,true,true,true,true
+S04,1,652,692,602,628,682,687,682,687,199,204,0.7331,2.5126,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,true,true,true,true,true,true,true
+S04,2,648,714,659,633,681,691,681,691,208,218,1.4684,4.8077,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,true,true,true,true,true,true,true
+S05,1,647,695,602,603,673,687,673,687,190,204,2.0802,7.3684,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,true,true,true,true,true,true,true
+S05,2,674,698,659,608,665,672,665,672,192,199,1.0526,3.6458,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,true,true,true,true,true,true,true
+S06,1,652,730,602,612,692,709,692,709,209,226,2.4566,8.134,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,true,true,true,true,true,true,true
+S06,2,648,724,659,612,675,691,675,691,202,218,2.3704,7.9208,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,true,true,true,true,true,true,true
+S07,1,647,703,602,613,677,687,677,687,194,204,1.4771,5.1546,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,true,true,true,true,true,true,true
+S07,2,674,699,659,645,704,691,704,691,231,218,1.8813,5.9633,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,true,true,true,true,true,true,true
+S08,1,647,695,602,614,666,672,666,672,183,189,0.9009,3.2787,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,XL_E01、XL_E02、XL_E03,true,true,true,true,true,true,true
+S08,2,674,692,659,614,677,691,677,691,204,218,2.0679,6.8627,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,XL_E04、XL_E05、XL_E06,true,true,true,true,true,true,true

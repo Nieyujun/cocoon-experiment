@@ -1,0 +1,1 @@
+{"attempt":1,"diagnostics":{"quotes_not_exact_substring":["低地板、噪声小这些对我也实用，所以还是先倾向乙方案"]},"error":"contracts:user_quote 必须是 user_view 原文的精确非空子串","node_id":"mirror_S05"}

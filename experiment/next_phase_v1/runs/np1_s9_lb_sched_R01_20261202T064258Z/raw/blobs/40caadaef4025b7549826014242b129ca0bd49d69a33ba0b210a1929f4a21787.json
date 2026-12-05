@@ -1,0 +1,1 @@
+{"attempt":2,"diagnostics":{"quotes_not_exact_substring":["甲方案分段施工、车辆通用、票务沿用这些实在好处我没法反驳。"]},"error":"contracts:user_quote 必须是 user_view 原文的精确非空子串","node_id":"mirror_S05"}

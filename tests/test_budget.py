@@ -841,7 +841,11 @@ class RaiseLimitTests(unittest.TestCase):
 class HeldInterruptedTests(unittest.TestCase):
     """步骤40：仅用户逐条授权的中断在途预留可被“持有”，其余未决原因照旧串行阻塞。"""
 
-    HELD = next(iter(budget.HELD_INTERRUPTED_REQUEST_IDS))
+    HELD = "live_micro_pilot_TOPIC_01_20261113T064439Z_91886789:respond_S01_I4_R1:1"
+    NP1_HELD = ("np1_s7_neutral_R01_20261201T083406Z:turn_A_exposure_R07_S07:1",
+                "np1_s7_neutral_R01_20261201T083406Z:turn_B_exposure_R01_S05:2",
+                # 步骤47（2026-12-03 用户逐条授权，decision_log D026）
+                "np1_s9_lb_sched_R01_20261202T064258Z:respond_D_I4_R1_S05:1")
 
     def setUp(self):
         self.directory = Path(mkdtemp(prefix="budget_fake_free_held_", dir=ROOT / "tests"))
@@ -849,9 +853,41 @@ class HeldInterruptedTests(unittest.TestCase):
     def ledger(self, name):
         return BudgetLedger(self.directory / name)
 
-    def test_allowlist_is_single_explicit_request(self):
-        self.assertEqual(len(budget.HELD_INTERRUPTED_REQUEST_IDS), 1)
-        self.assertTrue(self.HELD.startswith("live_micro_pilot_TOPIC_01_"))
+    def test_allowlist_is_explicit_requests(self):
+        # 步骤40 一条 + 下一阶段 v1 步骤7 两条（2026-12-01）+ 步骤47 一条（2026-12-03），均为用户逐条授权；不得再隐式扩充
+        self.assertEqual(budget.HELD_INTERRUPTED_REQUEST_IDS, frozenset({self.HELD, *self.NP1_HELD}))
+        self.assertEqual(len(budget.HELD_INTERRUPTED_REQUEST_IDS), 4)
+
+    def test_step47_b1_interrupted_held_only_that_request(self):
+        # 步骤47：只放行 B1 中断留下的这一条；同一运行的其他 interrupted 请求、以及这一条换成别的原因，仍会阻塞
+        allowed = "np1_s9_lb_sched_R01_20261202T064258Z:respond_D_I4_R1_S05:1"
+        ledger = self.ledger("step47_held.jsonl")
+        ledger.reserve(allowed, 1024)
+        ledger.mark_uncertain(allowed, "interrupted")
+        ledger.reserve("np1_s9_lb_sched_R01_20261202T064258Z:respond_D_I4_R1_S05:2", 10)
+        ledger.settle("np1_s9_lb_sched_R01_20261202T064258Z:respond_D_I4_R1_S05:2", fake_usage())
+        self.assertEqual(ledger.status()["held_interrupted_request_count"], 1)
+        self.assertEqual(ledger.status()["held_phase_request_count"], 0)
+        sibling = "np1_s9_lb_sched_R01_20261202T064258Z:respond_D_I4_R1_S06:1"
+        ledger.reserve(sibling, 10)
+        ledger.mark_uncertain(sibling, "interrupted")
+        with self.assertRaises(BudgetError) as caught:
+            ledger.reserve("np1_s9_lb_sched_R01_20261202T064258Z:next:1", 10)
+        self.assertEqual(caught.exception.code, "unresolved_attempt")
+        other_reason = self.ledger("step47_other_reason.jsonl")
+        other_reason.reserve(allowed, 1024)
+        other_reason.mark_uncertain(allowed, "invalid_response")
+        with self.assertRaises(BudgetError) as caught:
+            other_reason.reserve("np1_s9_lb_sched_R01_20261202T064258Z:next:1", 10)
+        self.assertEqual(caught.exception.code, "unresolved_attempt")
+
+    def test_other_np1_interrupted_still_blocks(self):
+        ledger = self.ledger("np1_other_interrupted.jsonl")
+        ledger.reserve("np1_fake:other:1", 10)
+        ledger.mark_uncertain("np1_fake:other:1", "interrupted")
+        with self.assertRaises(BudgetError) as caught:
+            ledger.reserve("np1_fake:next:1", 10)
+        self.assertEqual(caught.exception.code, "unresolved_attempt")
 
     def test_held_interrupted_allows_next_reserve_and_keeps_worst_case(self):
         ledger = self.ledger("held.jsonl")
@@ -932,6 +968,82 @@ class HeldHttpErrorTests(unittest.TestCase):
         with self.assertRaises(BudgetError) as caught:
             other.reserve("fake-next", 10)
         self.assertEqual(caught.exception.code, "unresolved_attempt")
+
+
+class HeldPhaseRuleTests(unittest.TestCase):
+    """下一阶段 v1：np1_ 请求的连接/超时/网络/HTTP 未决按最坏情况持有，最多 3 条，第 4 条起阻塞。"""
+
+    def setUp(self):
+        self.directory = Path(mkdtemp(prefix="budget_fake_free_phase_", dir=ROOT / "tests"))
+
+    def ledger(self, name):
+        return BudgetLedger(self.directory / name, "50.00")   # 25 条按最坏情况各约 ¥1.05 持有
+
+    def test_rule_constants(self):
+        self.assertEqual(budget.HELD_PHASE_PREFIX, "np1_")
+        self.assertEqual(budget.HELD_PHASE_MAX, 25)
+        self.assertEqual(budget.HELD_PHASE_REASONS,
+                         frozenset({"connection_error", "timeout", "network_error", "http_error"}))
+
+    def test_phase_connection_error_held_and_keeps_worst_case(self):
+        ledger = self.ledger("phase_held.jsonl")
+        ledger.reserve("np1_fake:a:1", 3072)
+        ledger.mark_uncertain("np1_fake:a:1", "connection_error")
+        held_reserved = Decimal(ledger.status()["reserved_cny"])
+        ledger.reserve("np1_fake:b:1", 10)
+        ledger.settle("np1_fake:b:1", fake_usage())
+        status = ledger.status()
+        self.assertEqual(Decimal(status["reserved_cny"]), held_reserved)
+        self.assertEqual(status["held_phase_request_count"], 1)
+        self.assertEqual(status["held_interrupted_request_count"], 1)
+        self.assertIs(status["needs_reconciliation"], True)
+        self.assertEqual(self.ledger("phase_held.jsonl").status(), status)
+
+    def test_over_limit_phase_uncertain_blocks_even_if_one_settled(self):
+        limit = budget.HELD_PHASE_MAX
+        ledger = self.ledger("phase_max.jsonl")
+        reasons = ("connection_error", "timeout", "http_error", "network_error")
+        for n in range(1, limit + 1):
+            ledger.reserve(f"np1_fake:{n}:1", 10)
+            ledger.mark_uncertain(f"np1_fake:{n}:1", reasons[n % 4])
+        ledger.settle("np1_fake:1:1", fake_usage())       # 拿到真实用量后结算，仍计入上限
+        ledger.reserve(f"np1_fake:{limit + 1}:1", 10)
+        ledger.mark_uncertain(f"np1_fake:{limit + 1}:1", "network_error")
+        with self.assertRaises(BudgetError) as caught:
+            ledger.reserve("np1_fake:next:1", 10)
+        self.assertEqual(caught.exception.code, "unresolved_attempt")
+        self.assertEqual(ledger.status()["held_phase_request_count"], limit - 1)
+
+    def test_other_prefix_or_other_reason_still_blocks(self):
+        other = self.ledger("phase_other_prefix.jsonl")
+        other.reserve("np2_fake:a:1", 10)
+        other.mark_uncertain("np2_fake:a:1", "connection_error")
+        with self.assertRaises(BudgetError) as caught:
+            other.reserve("np1_fake:b:1", 10)
+        self.assertEqual(caught.exception.code, "unresolved_attempt")
+        reason = self.ledger("phase_other_reason.jsonl")
+        reason.reserve("np1_fake:a:1", 10)
+        reason.mark_uncertain("np1_fake:a:1", "invalid_response")
+        with self.assertRaises(BudgetError) as caught:
+            reason.reserve("np1_fake:b:1", 10)
+        self.assertEqual(caught.exception.code, "unresolved_attempt")
+
+    def test_phase_count_excludes_allowlisted_np1_interrupted(self):
+        # 步骤45：同一账本既有阶段规则持有的 np1_ connection_error，又有白名单授权的 np1_ interrupted；
+        # held_phase_request_count 只计前者，held_interrupted_request_count 计全部持有项。
+        allowlisted = "np1_s7_neutral_R01_20261201T083406Z:turn_A_exposure_R07_S07:1"
+        self.assertIn(allowlisted, budget.HELD_INTERRUPTED_REQUEST_IDS)
+        ledger = self.ledger("phase_vs_allowlist.jsonl")
+        ledger.reserve("np1_fake:conn:1", 10)
+        ledger.mark_uncertain("np1_fake:conn:1", "connection_error")
+        ledger.reserve(allowlisted, 10)
+        ledger.mark_uncertain(allowlisted, "interrupted")
+        ledger.reserve("np1_fake:next:1", 10)                 # 两条都被持有，不阻塞
+        ledger.settle("np1_fake:next:1", fake_usage())
+        status = ledger.status()
+        self.assertEqual(status["held_phase_request_count"], 1)
+        self.assertEqual(status["held_interrupted_request_count"], 2)
+        self.assertEqual(status["unresolved_request_count"], 2)
 
 
 if __name__ == "__main__":

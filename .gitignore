@@ -19,3 +19,10 @@ Desktop.ini
 # 本地 AI 助手协作规则与历史交接记录（不上传组内仓库）
 AGENTS.md
 CLINE_历史对话交接.md
+
+# 面向内部复核的交接汇报与会话交接（本地保留，不上传组内仓库）
+experiment/next_phase_v1/REPORT_*_for_*.md
+experiment/next_phase_v1/HANDOFF_*.md
+
+# 本地自动化状态、记忆与任务记录（不属于实验原件，不上传组内仓库）
+.workbuddy/

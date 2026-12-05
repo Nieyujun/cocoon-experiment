@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<title>干预组 T1 到 T3 轨迹</title>
+<rect x="0" y="0" width="1200" height="900" fill="#ffffff"/>
+<text x="40" y="42" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="18" fill="#1f2933" text-anchor="start" font-weight="bold">图4 干预组 T1→T2→T3 轨迹（三区组均值）</text>
+<text x="40" y="66" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="normal">数据来源：results/primary_secondary_results.csv 的 arm_network_mean 行；实线为线 A 六臂，虚线为线 B2 三臂；线 B2 无各臂 T1，T1 取共享 D 组基线</text>
+<rect x="40" y="81" width="12" height="10" fill="#6b7280"/>
+<text x="56" y="90" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="start" font-weight="normal">I0</text>
+<rect x="92" y="81" width="12" height="10" fill="#2f855a"/>
+<text x="108" y="90" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="start" font-weight="normal">I1</text>
+<rect x="144" y="81" width="12" height="10" fill="#2f6f9f"/>
+<text x="160" y="90" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="start" font-weight="normal">I2</text>
+<rect x="196" y="81" width="12" height="10" fill="#805ad5"/>
+<text x="212" y="90" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="start" font-weight="normal">I3</text>
+<rect x="248" y="81" width="12" height="10" fill="#c05621"/>
+<text x="264" y="90" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="start" font-weight="normal">I4</text>
+<rect x="300" y="81" width="12" height="10" fill="#9b2c2c"/>
+<text x="316" y="90" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="start" font-weight="normal">I5</text>
+<rect x="40" y="110" width="540" height="340" fill="#ffffff" stroke="#d9e2ec" stroke-width="1" rx="6"/>
+<text x="52" y="130" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">BS（越低越好）</text>
+<line x1="110" y1="390" x2="540" y2="390" stroke="#e2e8f0" stroke-width="1"/>
+<text x="102" y="394" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">0.00</text>
+<line x1="110" y1="335" x2="540" y2="335" stroke="#e2e8f0" stroke-width="1"/>
+<text x="102" y="339" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">0.10</text>
+<line x1="110" y1="280" x2="540" y2="280" stroke="#e2e8f0" stroke-width="1"/>
+<text x="102" y="284" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">0.19</text>
+<line x1="110" y1="225" x2="540" y2="225" stroke="#e2e8f0" stroke-width="1"/>
+<text x="102" y="229" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">0.29</text>
+<line x1="110" y1="170" x2="540" y2="170" stroke="#e2e8f0" stroke-width="1"/>
+<text x="102" y="174" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">0.38</text>
+<text x="140" y="412" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T1</text>
+<text x="325" y="412" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T2</text>
+<text x="510" y="412" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T3</text>
+<polyline points="140,176.7 325,174.73 510,170" fill="none" stroke="#6b7280" stroke-width="2"/>
+<circle cx="140" cy="176.7" r="3" fill="#6b7280"/>
+<circle cx="325" cy="174.73" r="3" fill="#6b7280"/>
+<circle cx="510" cy="170" r="3" fill="#6b7280"/>
+<polyline points="140,176.7 325,251.78 510,245.09" fill="none" stroke="#2f855a" stroke-width="2"/>
+<circle cx="140" cy="176.7" r="3" fill="#2f855a"/>
+<circle cx="325" cy="251.78" r="3" fill="#2f855a"/>
+<circle cx="510" cy="245.09" r="3" fill="#2f855a"/>
+<polyline points="140,176.7 325,353.82 510,351.21" fill="none" stroke="#2f6f9f" stroke-width="2"/>
+<circle cx="140" cy="176.7" r="3" fill="#2f6f9f"/>
+<circle cx="325" cy="353.82" r="3" fill="#2f6f9f"/>
+<circle cx="510" cy="351.21" r="3" fill="#2f6f9f"/>
+<polyline points="140,176.7 325,182.89 510,181.91" fill="none" stroke="#805ad5" stroke-width="2"/>
+<circle cx="140" cy="176.7" r="3" fill="#805ad5"/>
+<circle cx="325" cy="182.89" r="3" fill="#805ad5"/>
+<circle cx="510" cy="181.91" r="3" fill="#805ad5"/>
+<polyline points="140,176.7 325,387.28 510,387.19" fill="none" stroke="#c05621" stroke-width="2"/>
+<circle cx="140" cy="176.7" r="3" fill="#c05621"/>
+<circle cx="325" cy="387.28" r="3" fill="#c05621"/>
+<circle cx="510" cy="387.19" r="3" fill="#c05621"/>
+<polyline points="140,176.7 325,390 510,389.98" fill="none" stroke="#9b2c2c" stroke-width="2"/>
+<circle cx="140" cy="176.7" r="3" fill="#9b2c2c"/>
+<circle cx="325" cy="390" r="3" fill="#9b2c2c"/>
+<circle cx="510" cy="389.98" r="3" fill="#9b2c2c"/>
+<polyline points="140,190.39 325,190.23 510,193.43" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="140" cy="190.39" r="3" fill="#6b7280"/>
+<circle cx="325" cy="190.23" r="3" fill="#6b7280"/>
+<circle cx="510" cy="193.43" r="3" fill="#6b7280"/>
+<polyline points="140,190.39 325,384.56 510,389.95" fill="none" stroke="#c05621" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="140" cy="190.39" r="3" fill="#c05621"/>
+<circle cx="325" cy="384.56" r="3" fill="#c05621"/>
+<circle cx="510" cy="389.95" r="3" fill="#c05621"/>
+<polyline points="140,190.39 325,390 510,389.93" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="140" cy="190.39" r="3" fill="#9b2c2c"/>
+<circle cx="325" cy="390" r="3" fill="#9b2c2c"/>
+<circle cx="510" cy="389.93" r="3" fill="#9b2c2c"/>
+<text x="52" y="432" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="start" font-weight="normal">实线：线 A；虚线：线 B2</text>
+<rect x="610" y="110" width="540" height="340" fill="#ffffff" stroke="#d9e2ec" stroke-width="1" rx="6"/>
+<text x="622" y="130" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Acc（越高越好）</text>
+<line x1="680" y1="390" x2="1110" y2="390" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672" y="394" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">30.21</text>
+<line x1="680" y1="335" x2="1110" y2="335" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672" y="339" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">47.66</text>
+<line x1="680" y1="280" x2="1110" y2="280" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672" y="284" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">65.10</text>
+<line x1="680" y1="225" x2="1110" y2="225" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672" y="229" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">82.55</text>
+<line x1="680" y1="170" x2="1110" y2="170" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672" y="174" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">100.00</text>
+<text x="710" y="412" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T1</text>
+<text x="895" y="412" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T2</text>
+<text x="1080" y="412" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T3</text>
+<polyline points="710,371.94 895,375.22 1080,380.15" fill="none" stroke="#6b7280" stroke-width="2"/>
+<circle cx="710" cy="371.94" r="3" fill="#6b7280"/>
+<circle cx="895" cy="375.22" r="3" fill="#6b7280"/>
+<circle cx="1080" cy="380.15" r="3" fill="#6b7280"/>
+<polyline points="710,371.94 895,291.49 1080,294.78" fill="none" stroke="#2f855a" stroke-width="2"/>
+<circle cx="710" cy="371.94" r="3" fill="#2f855a"/>
+<circle cx="895" cy="291.49" r="3" fill="#2f855a"/>
+<circle cx="1080" cy="294.78" r="3" fill="#2f855a"/>
+<polyline points="710,371.94 895,170 1080,171.64" fill="none" stroke="#2f6f9f" stroke-width="2"/>
+<circle cx="710" cy="371.94" r="3" fill="#2f6f9f"/>
+<circle cx="895" cy="170" r="3" fill="#2f6f9f"/>
+<circle cx="1080" cy="171.64" r="3" fill="#2f6f9f"/>
+<polyline points="710,371.94 895,378.51 1080,380.15" fill="none" stroke="#805ad5" stroke-width="2"/>
+<circle cx="710" cy="371.94" r="3" fill="#805ad5"/>
+<circle cx="895" cy="378.51" r="3" fill="#805ad5"/>
+<circle cx="1080" cy="380.15" r="3" fill="#805ad5"/>
+<polyline points="710,371.94 895,171.64 1080,171.64" fill="none" stroke="#c05621" stroke-width="2"/>
+<circle cx="710" cy="371.94" r="3" fill="#c05621"/>
+<circle cx="895" cy="171.64" r="3" fill="#c05621"/>
+<circle cx="1080" cy="171.64" r="3" fill="#c05621"/>
+<polyline points="710,371.94 895,170 1080,170" fill="none" stroke="#9b2c2c" stroke-width="2"/>
+<circle cx="710" cy="371.94" r="3" fill="#9b2c2c"/>
+<circle cx="895" cy="170" r="3" fill="#9b2c2c"/>
+<circle cx="1080" cy="170" r="3" fill="#9b2c2c"/>
+<polyline points="710,375.22 895,380.15 1080,390" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="710" cy="375.22" r="3" fill="#6b7280"/>
+<circle cx="895" cy="380.15" r="3" fill="#6b7280"/>
+<circle cx="1080" cy="390" r="3" fill="#6b7280"/>
+<polyline points="710,375.22 895,173.28 1080,170" fill="none" stroke="#c05621" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="710" cy="375.22" r="3" fill="#c05621"/>
+<circle cx="895" cy="173.28" r="3" fill="#c05621"/>
+<circle cx="1080" cy="170" r="3" fill="#c05621"/>
+<polyline points="710,375.22 895,170 1080,170" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="710" cy="375.22" r="3" fill="#9b2c2c"/>
+<circle cx="895" cy="170" r="3" fill="#9b2c2c"/>
+<circle cx="1080" cy="170" r="3" fill="#9b2c2c"/>
+<text x="622" y="432" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="start" font-weight="normal">实线：线 A；虚线：线 B2</text>
+<rect x="40" y="480" width="540" height="340" fill="#ffffff" stroke="#d9e2ec" stroke-width="1" rx="6"/>
+<text x="52" y="500" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">O（越低越好）</text>
+<line x1="110" y1="760" x2="540" y2="760" stroke="#e2e8f0" stroke-width="1"/>
+<text x="102" y="764" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">14.58</text>
+<line x1="110" y1="705" x2="540" y2="705" stroke="#e2e8f0" stroke-width="1"/>
+<text x="102" y="709" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">22.92</text>
+<line x1="110" y1="650" x2="540" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+<text x="102" y="654" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">31.25</text>
+<line x1="110" y1="595" x2="540" y2="595" stroke="#e2e8f0" stroke-width="1"/>
+<text x="102" y="599" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">39.58</text>
+<line x1="110" y1="540" x2="540" y2="540" stroke="#e2e8f0" stroke-width="1"/>
+<text x="102" y="544" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">47.92</text>
+<text x="140" y="782" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T1</text>
+<text x="325" y="782" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T2</text>
+<text x="510" y="782" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T3</text>
+<polyline points="140,581.25 325,599.58 510,585.83" fill="none" stroke="#6b7280" stroke-width="2"/>
+<circle cx="140" cy="581.25" r="3" fill="#6b7280"/>
+<circle cx="325" cy="599.58" r="3" fill="#6b7280"/>
+<circle cx="510" cy="585.83" r="3" fill="#6b7280"/>
+<polyline points="140,581.25 325,640.83 510,636.25" fill="none" stroke="#2f855a" stroke-width="2"/>
+<circle cx="140" cy="581.25" r="3" fill="#2f855a"/>
+<circle cx="325" cy="640.83" r="3" fill="#2f855a"/>
+<circle cx="510" cy="636.25" r="3" fill="#2f855a"/>
+<polyline points="140,581.25 325,741.67 510,723.33" fill="none" stroke="#2f6f9f" stroke-width="2"/>
+<circle cx="140" cy="581.25" r="3" fill="#2f6f9f"/>
+<circle cx="325" cy="741.67" r="3" fill="#2f6f9f"/>
+<circle cx="510" cy="723.33" r="3" fill="#2f6f9f"/>
+<polyline points="140,581.25 325,590.42 510,576.67" fill="none" stroke="#805ad5" stroke-width="2"/>
+<circle cx="140" cy="581.25" r="3" fill="#805ad5"/>
+<circle cx="325" cy="590.42" r="3" fill="#805ad5"/>
+<circle cx="510" cy="576.67" r="3" fill="#805ad5"/>
+<polyline points="140,581.25 325,663.75 510,613.33" fill="none" stroke="#c05621" stroke-width="2"/>
+<circle cx="140" cy="581.25" r="3" fill="#c05621"/>
+<circle cx="325" cy="663.75" r="3" fill="#c05621"/>
+<circle cx="510" cy="613.33" r="3" fill="#c05621"/>
+<polyline points="140,581.25 325,760 510,686.67" fill="none" stroke="#9b2c2c" stroke-width="2"/>
+<circle cx="140" cy="581.25" r="3" fill="#9b2c2c"/>
+<circle cx="325" cy="760" r="3" fill="#9b2c2c"/>
+<circle cx="510" cy="686.67" r="3" fill="#9b2c2c"/>
+<polyline points="140,544.58 325,540 510,576.67" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="140" cy="544.58" r="3" fill="#6b7280"/>
+<circle cx="325" cy="540" r="3" fill="#6b7280"/>
+<circle cx="510" cy="576.67" r="3" fill="#6b7280"/>
+<polyline points="140,544.58 325,723.33 510,640.83" fill="none" stroke="#c05621" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="140" cy="544.58" r="3" fill="#c05621"/>
+<circle cx="325" cy="723.33" r="3" fill="#c05621"/>
+<circle cx="510" cy="640.83" r="3" fill="#c05621"/>
+<polyline points="140,544.58 325,723.33 510,659.17" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="140" cy="544.58" r="3" fill="#9b2c2c"/>
+<circle cx="325" cy="723.33" r="3" fill="#9b2c2c"/>
+<circle cx="510" cy="659.17" r="3" fill="#9b2c2c"/>
+<text x="52" y="802" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="start" font-weight="normal">实线：线 A；虚线：线 B2</text>
+<rect x="610" y="480" width="540" height="340" fill="#ffffff" stroke="#d9e2ec" stroke-width="1" rx="6"/>
+<text x="622" y="500" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">U（越高越好）</text>
+<line x1="680" y1="760" x2="1110" y2="760" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672" y="764" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">75.69</text>
+<line x1="680" y1="705" x2="1110" y2="705" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672" y="709" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">81.42</text>
+<line x1="680" y1="650" x2="1110" y2="650" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672" y="654" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">87.15</text>
+<line x1="680" y1="595" x2="1110" y2="595" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672" y="599" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">92.88</text>
+<line x1="680" y1="540" x2="1110" y2="540" stroke="#e2e8f0" stroke-width="1"/>
+<text x="672" y="544" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="9" fill="#64748b" text-anchor="end" font-weight="normal">98.61</text>
+<text x="710" y="782" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T1</text>
+<text x="895" y="782" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T2</text>
+<text x="1080" y="782" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T3</text>
+<polyline points="710,693.33 895,706.67 1080,726.67" fill="none" stroke="#6b7280" stroke-width="2"/>
+<circle cx="710" cy="693.33" r="3" fill="#6b7280"/>
+<circle cx="895" cy="706.67" r="3" fill="#6b7280"/>
+<circle cx="1080" cy="726.67" r="3" fill="#6b7280"/>
+<polyline points="710,693.33 895,546.67 1080,540" fill="none" stroke="#2f855a" stroke-width="2"/>
+<circle cx="710" cy="693.33" r="3" fill="#2f855a"/>
+<circle cx="895" cy="546.67" r="3" fill="#2f855a"/>
+<circle cx="1080" cy="540" r="3" fill="#2f855a"/>
+<polyline points="710,693.33 895,546.67 1080,586.67" fill="none" stroke="#2f6f9f" stroke-width="2"/>
+<circle cx="710" cy="693.33" r="3" fill="#2f6f9f"/>
+<circle cx="895" cy="546.67" r="3" fill="#2f6f9f"/>
+<circle cx="1080" cy="586.67" r="3" fill="#2f6f9f"/>
+<polyline points="710,693.33 895,753.33 1080,760" fill="none" stroke="#805ad5" stroke-width="2"/>
+<circle cx="710" cy="693.33" r="3" fill="#805ad5"/>
+<circle cx="895" cy="753.33" r="3" fill="#805ad5"/>
+<circle cx="1080" cy="760" r="3" fill="#805ad5"/>
+<polyline points="710,693.33 895,553.33 1080,606.67" fill="none" stroke="#c05621" stroke-width="2"/>
+<circle cx="710" cy="693.33" r="3" fill="#c05621"/>
+<circle cx="895" cy="553.33" r="3" fill="#c05621"/>
+<circle cx="1080" cy="606.67" r="3" fill="#c05621"/>
+<polyline points="710,693.33 895,540 1080,586.67" fill="none" stroke="#9b2c2c" stroke-width="2"/>
+<circle cx="710" cy="693.33" r="3" fill="#9b2c2c"/>
+<circle cx="895" cy="540" r="3" fill="#9b2c2c"/>
+<circle cx="1080" cy="586.67" r="3" fill="#9b2c2c"/>
+<polyline points="710,700 895,673.33 1080,680" fill="none" stroke="#6b7280" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="710" cy="700" r="3" fill="#6b7280"/>
+<circle cx="895" cy="673.33" r="3" fill="#6b7280"/>
+<circle cx="1080" cy="680" r="3" fill="#6b7280"/>
+<polyline points="710,700 895,560 1080,560" fill="none" stroke="#c05621" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="710" cy="700" r="3" fill="#c05621"/>
+<circle cx="895" cy="560" r="3" fill="#c05621"/>
+<circle cx="1080" cy="560" r="3" fill="#c05621"/>
+<polyline points="710,700 895,540 1080,593.33" fill="none" stroke="#9b2c2c" stroke-width="2" stroke-dasharray="6,4"/>
+<circle cx="710" cy="700" r="3" fill="#9b2c2c"/>
+<circle cx="895" cy="540" r="3" fill="#9b2c2c"/>
+<circle cx="1080" cy="593.33" r="3" fill="#9b2c2c"/>
+<text x="622" y="802" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="start" font-weight="normal">实线：线 A；虚线：线 B2</text>
+<text x="40" y="856" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#475569" text-anchor="start" font-weight="normal">结论：I4 与 I5 在 BS 上相对 I0 大幅改善，且两者轨迹高度接近；I1/I2/I3 改善幅度明显更小。线 A 与线 B2 的 I4/I5 轨迹形状一致。</text>
+<text x="40" y="876" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#475569" text-anchor="start" font-weight="normal">边界：I4 在主要客观误差 BS 上未超过等证据对照 I5；线 B2 的 T1 为共享基线，各臂 T1 相同不代表各臂独立起点。</text>
+</svg>

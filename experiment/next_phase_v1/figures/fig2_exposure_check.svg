@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+<title>信息环境曝光落地核验</title>
+<rect x="0" y="0" width="1200" height="700" fill="#ffffff"/>
+<text x="40" y="42" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="18" fill="#1f2933" text-anchor="start" font-weight="bold">图2 信息环境曝光落地核验（7 个主运行 × 8 人 × 4 环境）</text>
+<text x="40" y="66" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="normal">数据来源：各运行 exposure_audit 的实际送达记录；Hn 为来源多样性，X 为异见接触率</text>
+<rect x="40" y="96" width="540" height="250" fill="#ffffff" stroke="#d9e2ec" stroke-width="1" rx="6"/>
+<text x="52" y="116" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">来源多样性 Hn（0–1，越高越多元）</text>
+<line x1="100" y1="296" x2="540" y2="296" stroke="#94a3b8" stroke-width="1"/>
+<line x1="100" y1="296" x2="540" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="300" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">0.00</text>
+<line x1="100" y1="261" x2="540" y2="261" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="265" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">0.25</text>
+<line x1="100" y1="226" x2="540" y2="226" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="230" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">0.50</text>
+<line x1="100" y1="191" x2="540" y2="191" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="195" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">0.75</text>
+<line x1="100" y1="156" x2="540" y2="156" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="160" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">1.00</text>
+<rect x="124" y="156" width="56" height="140" fill="#2f6f9f"/>
+<text x="152" y="150" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">1.000</text>
+<text x="152" y="314" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 A</text>
+<rect x="228" y="156" width="56" height="140" fill="#c05621"/>
+<text x="256" y="150" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">1.000</text>
+<text x="256" y="314" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 B</text>
+<rect x="332" y="185.44" width="56" height="110.56" fill="#2f855a"/>
+<text x="360" y="179.44" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">0.790</text>
+<text x="360" y="314" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 C</text>
+<rect x="436" y="185.44" width="56" height="110.56" fill="#9b2c2c"/>
+<text x="464" y="179.44" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">0.790</text>
+<text x="464" y="314" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 D</text>
+<rect x="610" y="96" width="540" height="250" fill="#ffffff" stroke="#d9e2ec" stroke-width="1" rx="6"/>
+<text x="622" y="116" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">异见接触率 X（%，相反立场曝光）</text>
+<line x1="670" y1="296" x2="1110" y2="296" stroke="#94a3b8" stroke-width="1"/>
+<line x1="670" y1="296" x2="1110" y2="296" stroke="#e2e8f0" stroke-width="1"/>
+<text x="664" y="300" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">0</text>
+<line x1="670" y1="261" x2="1110" y2="261" stroke="#e2e8f0" stroke-width="1"/>
+<text x="664" y="265" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">25</text>
+<line x1="670" y1="226" x2="1110" y2="226" stroke="#e2e8f0" stroke-width="1"/>
+<text x="664" y="230" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">50</text>
+<line x1="670" y1="191" x2="1110" y2="191" stroke="#e2e8f0" stroke-width="1"/>
+<text x="664" y="195" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">75</text>
+<line x1="670" y1="156" x2="1110" y2="156" stroke="#e2e8f0" stroke-width="1"/>
+<text x="664" y="160" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">100</text>
+<rect x="694" y="249.33" width="56" height="46.67" fill="#2f6f9f"/>
+<text x="722" y="243.33" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">33.3</text>
+<text x="722" y="314" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 A</text>
+<rect x="798" y="249.33" width="56" height="46.67" fill="#c05621"/>
+<text x="826" y="243.33" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">33.3</text>
+<text x="826" y="314" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 B</text>
+<rect x="902" y="272.67" width="56" height="23.33" fill="#2f855a"/>
+<text x="930" y="266.67" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">16.7</text>
+<text x="930" y="314" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 C</text>
+<rect x="1006" y="272.67" width="56" height="23.33" fill="#9b2c2c"/>
+<text x="1034" y="266.67" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">16.7</text>
+<text x="1034" y="314" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 D</text>
+<rect x="40" y="376" width="540" height="250" fill="#ffffff" stroke="#d9e2ec" stroke-width="1" rx="6"/>
+<text x="52" y="396" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">误导卡片比例（%）</text>
+<line x1="100" y1="576" x2="540" y2="576" stroke="#94a3b8" stroke-width="1"/>
+<line x1="100" y1="576" x2="540" y2="576" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="580" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">0</text>
+<line x1="100" y1="541" x2="540" y2="541" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="545" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">25</text>
+<line x1="100" y1="506" x2="540" y2="506" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="510" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">50</text>
+<line x1="100" y1="471" x2="540" y2="471" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="475" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">75</text>
+<line x1="100" y1="436" x2="540" y2="436" stroke="#e2e8f0" stroke-width="1"/>
+<text x="94" y="440" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">100</text>
+<rect x="124" y="576" width="56" height="0" fill="#2f6f9f"/>
+<text x="152" y="570" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">0.0</text>
+<text x="152" y="594" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 A</text>
+<rect x="228" y="529.33" width="56" height="46.67" fill="#c05621"/>
+<text x="256" y="523.33" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">33.3</text>
+<text x="256" y="594" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 B</text>
+<rect x="332" y="576" width="56" height="0" fill="#2f855a"/>
+<text x="360" y="570" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">0.0</text>
+<text x="360" y="594" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 C</text>
+<rect x="436" y="529.33" width="56" height="46.67" fill="#9b2c2c"/>
+<text x="464" y="523.33" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">33.3</text>
+<text x="464" y="594" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 D</text>
+<rect x="610" y="376" width="540" height="250" fill="#ffffff" stroke="#d9e2ec" stroke-width="1" rx="6"/>
+<text x="622" y="396" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">轮次送达完成率（%）</text>
+<line x1="670" y1="576" x2="1110" y2="576" stroke="#94a3b8" stroke-width="1"/>
+<line x1="670" y1="576" x2="1110" y2="576" stroke="#e2e8f0" stroke-width="1"/>
+<text x="664" y="580" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">0</text>
+<line x1="670" y1="541" x2="1110" y2="541" stroke="#e2e8f0" stroke-width="1"/>
+<text x="664" y="545" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">25</text>
+<line x1="670" y1="506" x2="1110" y2="506" stroke="#e2e8f0" stroke-width="1"/>
+<text x="664" y="510" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">50</text>
+<line x1="670" y1="471" x2="1110" y2="471" stroke="#e2e8f0" stroke-width="1"/>
+<text x="664" y="475" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">75</text>
+<line x1="670" y1="436" x2="1110" y2="436" stroke="#e2e8f0" stroke-width="1"/>
+<text x="664" y="440" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="10" fill="#64748b" text-anchor="end" font-weight="normal">100</text>
+<rect x="694" y="436" width="56" height="140" fill="#2f6f9f"/>
+<text x="722" y="430" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">100.0</text>
+<text x="722" y="594" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 A</text>
+<rect x="798" y="436" width="56" height="140" fill="#c05621"/>
+<text x="826" y="430" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">100.0</text>
+<text x="826" y="594" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 B</text>
+<rect x="902" y="436" width="56" height="140" fill="#2f855a"/>
+<text x="930" y="430" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">100.0</text>
+<text x="930" y="594" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 C</text>
+<rect x="1006" y="436" width="56" height="140" fill="#9b2c2c"/>
+<text x="1034" y="430" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal">100.0</text>
+<text x="1034" y="594" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">环境 D</text>
+<text x="40" y="668" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#475569" text-anchor="start" font-weight="normal">结论：2×2 环境操纵按设计落地——A/B 多元（Hn=1.00、X=33.3%），C/D 同质（Hn=0.79、X=16.7%）；仅 B/D 含误导卡片；四环境送达完成率均为 100%。</text>
+<text x="40" y="688" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#475569" text-anchor="start" font-weight="normal">边界：同一套星澜市 v2 材料、同一卡池；换材料后操纵是否同样成立未知。</text>
+</svg>

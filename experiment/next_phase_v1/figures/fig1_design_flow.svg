@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+<title>实验设计与同起点克隆流程</title>
+<rect x="0" y="0" width="1200" height="820" fill="#ffffff"/>
+<text x="40" y="42" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="18" fill="#1f2933" text-anchor="start" font-weight="bold">图1 实验设计与同起点克隆流程（星澜市 v2）</text>
+<text x="40" y="66" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="normal">数据来源：7 个已完成源运行与 7 个匿名盲评运行的设计字段与实际送达记录；本图不含任何新增模型调用</text>
+<rect x="40" y="96" width="300" height="72" fill="#eef2ff" stroke="#6366f1" stroke-width="1" rx="6"/>
+<text x="190" y="118" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">星澜市 v2 材料</text>
+<text x="190" y="136" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">初始阅读池 72 张 + 后续阅读池 36 张</text>
+<text x="190" y="154" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">12 条中性讨论输入 + 6 条证据</text>
+<rect x="400" y="96" width="300" height="72" fill="#eef2ff" stroke="#6366f1" stroke-width="1" rx="6"/>
+<text x="550" y="118" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">三个独立区组 R01 / R02 / R03</text>
+<text x="550" y="136" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">各自全新画像、关系网、排程与分支种子</text>
+<text x="550" y="154" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">每区组 8 名模拟用户</text>
+<rect x="760" y="96" width="400" height="72" fill="#ecfdf5" stroke="#10b981" stroke-width="1" rx="6"/>
+<text x="960" y="118" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">T0 共同起点测量（只测一次）</text>
+<text x="960" y="136" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">四环境共用同一 T0，重复测量只增加费用</text>
+<text x="960" y="154" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">T0 每份回答在盲评中只评一次</text>
+<line x1="340" y1="132" x2="400" y2="132" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="400,132 393,128.5 393,135.5" fill="#64748b"/>
+<line x1="700" y1="132" x2="760" y2="132" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="760,132 753,128.5 753,135.5" fill="#64748b"/>
+<rect x="40" y="216" width="260" height="84" fill="#fff7ed" stroke="#f97316" stroke-width="1" rx="6"/>
+<text x="170" y="238" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">克隆为 A / B / C / D 四环境</text>
+<text x="170" y="256" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">A 多元无错误 / B 多元含错误</text>
+<text x="170" y="274" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">C 同质无错误 / D 同质含错误</text>
+<rect x="360" y="216" width="300" height="84" fill="#fff7ed" stroke="#f97316" stroke-width="1" rx="6"/>
+<text x="510" y="238" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">8 轮逐轮阅读与发言</text>
+<text x="510" y="256" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">每人每轮 6 张卡 + 1 条讨论输入</text>
+<text x="510" y="274" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">线A：固定中性讨论输入；线B：关注对象上一轮发言</text>
+<rect x="720" y="216" width="440" height="84" fill="#ecfdf5" stroke="#10b981" stroke-width="1" rx="6"/>
+<text x="940" y="238" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">T1 测量</text>
+<text x="940" y="256" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">四环境 T1 差异来自信息环境，不来自起点</text>
+<text x="940" y="274" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">D 组 T1 状态用于克隆干预分支</text>
+<line x1="170" y1="168" x2="170" y2="216" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="170,216 166.5,209 173.5,209" fill="#64748b"/>
+<line x1="300" y1="258" x2="360" y2="258" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="360,258 353,254.5 353,261.5" fill="#64748b"/>
+<line x1="660" y1="258" x2="720" y2="258" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="720,258 713,254.5 713,261.5" fill="#64748b"/>
+<rect x="40" y="348" width="520" height="96" fill="#eff6ff" stroke="#2563eb" stroke-width="1" rx="6"/>
+<text x="300" y="370" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">线 A（受控）：D 组 T1 克隆出六臂 I0–I5</text>
+<text x="300" y="388" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">I0 原环境 / I1 可靠异见 / I2 纠错证据</text>
+<text x="300" y="406" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">I3 比较与反思 / I4 完整破茧助手 / I5 等证据原句摘录</text>
+<text x="300" y="424" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">I4 与 I5 使用同一证据包并逐轮配长</text>
+<rect x="620" y="348" width="540" height="96" fill="#fef3c7" stroke="#d97706" stroke-width="1" rx="6"/>
+<text x="890" y="370" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">线 B（群体互动）：D 组 T1 克隆出三臂 I0 / I4 / I5</text>
+<text x="890" y="388" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">B1 定时单帖 + t1_static；B2 主动选择 + round1_conditioned</text>
+<text x="890" y="406" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">B2 第 2 轮组织段参考该用户 I4 第 1 轮回应</text>
+<text x="890" y="424" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">I5 由同一冻结配对器配长，受试看不到 I4 的任何文字</text>
+<line x1="940" y1="300" x2="300" y2="348" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="300,348 307,344.5 307,351.5" fill="#64748b"/>
+<line x1="940" y1="300" x2="890" y2="348" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="890,348 897,344.5 897,351.5" fill="#64748b"/>
+<rect x="40" y="492" width="260" height="84" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" rx="6"/>
+<text x="170" y="514" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">2 轮干预</text>
+<text x="170" y="532" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">第 1 轮 → 第 2 轮</text>
+<text x="170" y="550" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">I4/I5 七项配对检查</text>
+<rect x="360" y="492" width="260" height="84" fill="#ecfdf5" stroke="#10b981" stroke-width="1" rx="6"/>
+<text x="490" y="514" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">T2 测量</text>
+<text x="490" y="532" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">干预后即时测量</text>
+<text x="490" y="550" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">六臂/三臂同槽位</text>
+<rect x="680" y="492" width="480" height="84" fill="#fff7ed" stroke="#f97316" stroke-width="1" rx="6"/>
+<text x="920" y="514" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">4 轮保持期阅读（D 环境）</text>
+<text x="920" y="532" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">线 B 保持期只读本分支上一轮发言</text>
+<text x="920" y="550" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">分支各自演化，不跨分支泄漏</text>
+<line x1="300" y1="534" x2="360" y2="534" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="360,534 353,530.5 353,537.5" fill="#64748b"/>
+<line x1="620" y1="534" x2="680" y2="534" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="680,534 673,530.5 673,537.5" fill="#64748b"/>
+<rect x="40" y="624" width="260" height="84" fill="#ecfdf5" stroke="#10b981" stroke-width="1" rx="6"/>
+<text x="170" y="646" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">T3 测量</text>
+<text x="170" y="664" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">主终点时点</text>
+<text x="170" y="682" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">主比较：T3 的 BS</text>
+<rect x="360" y="624" width="800" height="84" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1" rx="6"/>
+<text x="760" y="646" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="bold">独立目录匿名模型盲评（O / U）</text>
+<text x="760" y="664" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">线 A 136 包 × 3 区组；线 B2 88 包 × 3 区组；线 B1 88 包</text>
+<text x="760" y="682" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#334155" text-anchor="middle" font-weight="normal">公开包不含身份、环境、干预、时点、概率与真值；原运行目录只读且逐字节不变</text>
+<line x1="170" y1="576" x2="170" y2="624" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="170,624 166.5,617 173.5,617" fill="#64748b"/>
+<line x1="300" y1="666" x2="360" y2="666" stroke="#64748b" stroke-width="1.5"/>
+<polygon points="360,666 353,662.5 353,669.5" fill="#64748b"/>
+<text x="40" y="744" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#475569" text-anchor="start" font-weight="normal">结论：T0 只测一次并投影到四环境，使四环境差异只来自信息环境；D 组 T1 是全部干预分支的共同父状态。</text>
+<text x="40" y="764" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#475569" text-anchor="start" font-weight="normal">说明：线 B2 的 I4 第 2 轮参考第 1 轮回应，线 A 与线 B1 为 t1_static。</text>
+<text x="40" y="784" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" fill="#475569" text-anchor="start" font-weight="normal">边界：O/U 由同模型在匿名包上盲评得出，不等于两名真人独立审核；全部记录 review_status=unreviewed、formal_eligible=false。</text>
+</svg>

@@ -1,0 +1,1 @@
+{"attempt":2,"diagnostics":{"quotes_not_exact_substring":["我平时通勤坐一期，早高峰是挺挤，但专用道加信号优先体验已经不错。","我平时通勤坐一期，早高峰是挺挤，但专用道加信号优先体验已经不错。"]},"error":"contracts:user_quote 必须是 user_view 原文的精确非空子串","node_id":"mirror_S08"}

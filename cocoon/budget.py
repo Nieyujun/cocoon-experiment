@@ -223,6 +223,14 @@ class _Reservation:
 # 且必须同时处于 uncertain+interrupted 状态；其它任何未决原因照旧串行阻塞。拿到真实用量后仍可 settle。
 HELD_INTERRUPTED_REQUEST_IDS = frozenset({
     "live_micro_pilot_TOPIC_01_20261113T064439Z_91886789:respond_S01_I4_R1:1",
+    # 下一阶段 v1（2026-12-01 17:30 用户逐条授权，decision_log D018）：步骤 7 后台进程随对话中断被终止，
+    # 该请求在途、用量未知。只放行这一条；以后再有 interrupted 仍会阻塞。
+    "np1_s7_neutral_R01_20261201T083406Z:turn_A_exposure_R07_S07:1",
+    # 2026-12-01 19:10 用户再次逐条授权（decision_log D020）：17:37 后台进程随对话中断被终止时的在途请求。
+    "np1_s7_neutral_R01_20261201T083406Z:turn_B_exposure_R01_S05:2",
+    # 2026-12-03 10:29 用户逐条授权（decision_log D026）：步骤47 B1 续跑时，无人值守任务 90 分钟时限到期，
+    # 02:35 后台进程随对话关闭被终止，留下的在途请求。只放行这一条；以后再有 interrupted 仍会阻塞。
+    "np1_s9_lb_sched_R01_20261202T064258Z:respond_D_I4_R1_S05:1",
 })
 
 
@@ -234,11 +242,45 @@ HELD_HTTP_ERROR_REQUEST_IDS = frozenset({
 })
 
 
-def _held_interrupted(reservation) -> bool:
+# 下一阶段 v1（2026-12-01）用户授权的阶段规则：request_id 以 np1_ 开头、因连接中断/超时/网络错误/上游 HTTP
+# 错误（账本层 http_error 含 5xx，也含 403/429，无法再细分）登记为 uncertain 的请求，按最坏情况金额持有、
+# 仍计未决与需对账、不伪造结算，但不阻止后续新预留。按账本顺序只放行本阶段前 HELD_PHASE_MAX 条此类请求
+# （已结算的也计数），第 HELD_PHASE_MAX+1 条起照旧串行阻塞，须再次找用户。拿到真实用量后仍可 settle。
+HELD_PHASE_PREFIX = "np1_"
+HELD_PHASE_REASONS = frozenset({"connection_error", "timeout", "network_error", "http_error"})
+HELD_PHASE_MAX = 25   # 2026-12-01 首次授权 3 条；第 4 条断线后用户再次授权提到 25 条（decision_log D015）
+
+
+def _held_phase_ids(requests: dict) -> frozenset:
+    """只按阶段规则持有的未决请求 ID：np1_ 前缀、原因属于 HELD_PHASE_REASONS、按账本顺序前 HELD_PHASE_MAX 条
+    （已结算的也占名额）且仍处于 uncertain 未结算。显式白名单（如逐条授权的 interrupted）不在此列。"""
+    held = set()
+    phase_seen = 0
+    for r in requests.values():          # dict 保持账本登记顺序
+        if r.request_id.startswith(HELD_PHASE_PREFIX) and r.reason in HELD_PHASE_REASONS:
+            phase_seen += 1
+            if phase_seen <= HELD_PHASE_MAX and r.state == "uncertain" and r.charged is None:
+                held.add(r.request_id)
+    return frozenset(held)
+
+
+def _held_ids(requests: dict) -> frozenset:
+    """当前被持有（不阻塞）的未决请求 ID：显式白名单 + 阶段规则前 HELD_PHASE_MAX 条。"""
+    held = set(_held_phase_ids(requests))
+    for r in requests.values():
+        if r.state != "uncertain":
+            continue
+        if ((r.request_id in HELD_INTERRUPTED_REQUEST_IDS and r.reason == "interrupted")
+                or (r.request_id in HELD_HTTP_ERROR_REQUEST_IDS and r.reason == "http_error")):
+            held.add(r.request_id)
+    return frozenset(held)
+
+
+def _held_interrupted(reservation, requests: dict | None = None) -> bool:
     if reservation.state != "uncertain":
         return False
-    return ((reservation.request_id in HELD_INTERRUPTED_REQUEST_IDS and reservation.reason == "interrupted")
-            or (reservation.request_id in HELD_HTTP_ERROR_REQUEST_IDS and reservation.reason == "http_error"))
+    return reservation.request_id in _held_ids(requests if requests is not None
+                                               else {reservation.request_id: reservation})
 
 
 @dataclass
@@ -413,7 +455,8 @@ class BudgetLedger:
                     raise BudgetError("duplicate_request")
                 if state.blocked:
                     raise BudgetError("budget_blocked")
-                if any(r.charged is None and not _held_interrupted(r)
+                held = _held_ids(state.requests)
+                if any(r.charged is None and r.request_id not in held
                        for r in state.requests.values()):
                     raise BudgetError("unresolved_attempt")
                 amount = _reservation_amount(record["max_completion_tokens"])
@@ -505,6 +548,7 @@ class BudgetLedger:
         """charged 仅统计 settled；未决费用为 null，needs_reconciliation 提示核对。"""
         with self._transaction() as (_, state):
             unresolved = sum(r.charged is None for r in state.requests.values())
+            held = _held_ids(state.requests)
             return {
                 "limit_cny": _money(state.limit),
                 "initial_limit_cny": _money(self._limit),
@@ -519,8 +563,9 @@ class BudgetLedger:
                 "charged_scope": "settled_requests_only",
                 "unresolved_request_count": unresolved,
                 "uncertain_request_count": sum(r.state == "uncertain" for r in state.requests.values()),
-                "held_interrupted_request_count": sum(
-                    r.charged is None and _held_interrupted(r) for r in state.requests.values()),
+                "held_interrupted_request_count": len(held),
+                # 步骤45 修正：只计阶段规则持有项，不混入显式白名单中的 np1_ interrupted
+                "held_phase_request_count": len(_held_phase_ids(state.requests)),
                 "unresolved_cost_cny": None if unresolved else "0.00",
                 "total_cost_cny": None if unresolved else _money(state.charged),
                 "cache_policy": "missing_or_null_cached_tokens_assumed_zero",

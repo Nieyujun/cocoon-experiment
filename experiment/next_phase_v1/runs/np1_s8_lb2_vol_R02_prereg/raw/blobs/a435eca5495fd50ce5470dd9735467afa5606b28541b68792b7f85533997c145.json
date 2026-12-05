@@ -1,0 +1,1 @@
+{"attempt":2,"diagnostics":{"quotes_not_exact_substring":["我还是偏乙，低地板宽车门、零排放这些实际好处没变"]},"error":"contracts:user_quote 必须是 user_view 原文的精确非空子串","node_id":"mirror_S06"}

@@ -1,0 +1,1 @@
+{"attempt":3,"diagnostics":{"quotes_not_exact_substring":["我目前还是更倾向先扩建甲方案，一期专用道和票务调度磨合好了，接进来省事。","看到一期早高峰断面客流已经破每小时一万五、超出设计能力，这个数字让我有点动摇"]},"error":"contracts:user_quote 必须是 user_view 原文的精确非空子串","node_id":"mirror_S03"}

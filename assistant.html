@@ -977,6 +977,7 @@ header .subtitle { color: var(--muted); font-size: 1.05rem; }
   <div class="modal">
     <h2>选择体验模式</h2>
     <p>先选一种方式，开始了解一个话题。</p>
+    <p class="np-mode-note">两种方式都只是产品体验：<b>示例体验</b>展示内置演示内容，<b>连接模型</b>由浏览器直连你填写的接口。两者都不是本研究的受控实验运行，受控实验由命令行 <code>cocoon/experiment_runner.py</code> 锁定材料包与匿名盲评后单独执行。</p>
     <div class="mode-cards">
       <div class="mode-card" onclick="selectMode('api')">
         <div class="icon" aria-hidden="true">01</div>
@@ -1038,6 +1039,8 @@ header .subtitle { color: var(--muted); font-size: 1.05rem; }
     </div>
 
     <div class="cocoon-result" id="cocoonResult">
+      <p class="np-note" id="npCocoonNote">产品自检风险分与自动生成的立场占比仅供交互体验，不作为本研究的 Acc / BS / S / O / U 实验指标。</p>
+
       <div class="score-grid" id="scoreGrid"></div>
       <div class="cocoon-diagnosis" id="cocoonDiagnosis"></div>
       <div style="margin-top:1rem;padding:1rem;background:var(--bg);border-radius:10px;border:1px solid var(--rule);">
@@ -1059,6 +1062,29 @@ header .subtitle { color: var(--muted); font-size: 1.05rem; }
 </header>
 
 <div class="container">
+  <section class="np-runbar" id="npRunBar" aria-label="运行性质说明">
+    <h2 class="np-runbar-title">这个页面是产品体验，不是受控实验运行</h2>
+    <div class="np-runbar-grid">
+      <div class="np-runbar-item" data-nature="builtin_demo">
+        <h3>内置示例体验</h3>
+        <p>展示预设演示内容，<strong>不能当作实验结果</strong>。</p>
+      </div>
+      <div class="np-runbar-item" data-nature="live_api">
+        <h3>连接模型实时体验</h3>
+        <p>浏览器直连你自填的接口做开放体验，<strong>不同于命令行 <code>cocoon/experiment_runner.py</code> 锁定材料包与盲评的受控实验运行</strong>。</p>
+      </div>
+      <div class="np-runbar-item" data-nature="controlled">
+        <h3>受控实验运行（本页不提供）</h3>
+        <p>锁定材料包、匿名盲评、固定随机种子，结果记入 <code>experiment/next_phase_v1/results/</code>。</p>
+      </div>
+    </div>
+    <p class="np-runbar-foot">本页的产品自检风险分与自动生成的立场占比仅供交互体验，<strong>不作为本研究的 Acc / BS / S / O / U 实验指标</strong>。</p>
+    <div class="np-runbar-actions">
+      <button type="button" class="np-btn" id="npOpenEvidence">查看实验固定证据包（XL_E01–XL_E06）</button>
+      <button type="button" class="np-btn np-btn-ghost" id="npFillSynthTopic">一键填入星澜市实验议题</button>
+    </div>
+  </section>
+
 
   <!-- Cocoon Self-Check Entry -->
   <div class="cocoon-entry" onclick="openCocoonCheck()">
@@ -1108,7 +1134,15 @@ header .subtitle { color: var(--muted); font-size: 1.05rem; }
   </div>
 
   <!-- Input State -->
-  <div class="input-section" id="inputSection">
+  
+  <div class="np-restore" id="npRestore" hidden>
+    <span class="np-restore-text" id="npRestoreText">检测到上次完成的分析记录</span>
+    <span class="np-restore-actions">
+      <button type="button" class="np-btn" id="npRestoreBtn">恢复查看</button>
+      <button type="button" class="np-btn np-btn-ghost" id="npRestoreClear">清除</button>
+    </span>
+  </div>
+<div class="input-section" id="inputSection">
     <div class="topic-input-wrap">
       <input type="text" id="topicInput" placeholder="输入你关心的话题，或选择上方示例">
       <button class="btn" onclick="startAnalysis()">开始分析</button>
@@ -1122,6 +1156,12 @@ header .subtitle { color: var(--muted); font-size: 1.05rem; }
 
   <!-- Analysis Area: Pipeline + Results on same page -->
   <div class="analysis-area" id="analysisArea">
+    <div class="np-fallback" id="npFallbackBanner" role="alert" hidden>
+      <strong>当前看到的是回退示例，不是真实接口返回。</strong>
+      <span id="npFallbackReason"></span>
+      <span class="np-fallback-note">受控实验运行模式严禁此类回退补数。</span>
+    </div>
+
     <div class="analysis-header">
       <div>
         <h3>一步步梳理这个话题</h3>
@@ -1138,6 +1178,14 @@ header .subtitle { color: var(--muted); font-size: 1.05rem; }
 
     <!-- Result Section: Inline below pipeline -->
     <div class="result-section-inline" id="resultSectionInline">
+      <div class="np-export-bar" id="npExportBar">
+        <span class="np-export-label">脱敏导出本轮结果（不含服务密钥）</span>
+        <span class="np-export-actions">
+          <button type="button" class="np-btn" id="npExportJson">导出 JSON</button>
+          <button type="button" class="np-btn" id="npExportMd">导出 Markdown</button>
+        </span>
+      </div>
+
       <div class="result-header-inline">
         <h2>📊 结构化分析报告</h2>
         <div class="result-topic" id="resultTopic"></div>
@@ -1149,6 +1197,8 @@ header .subtitle { color: var(--muted); font-size: 1.05rem; }
       </div>
 
       <div class="result-grid" id="resultGrid"></div>
+      <div class="np-evrefs" id="npEvidenceRefs" hidden></div>
+
 
       <!-- Self-Reflection Mirror Agent -->
       <div class="mirror-section" id="mirrorSection">
@@ -1165,6 +1215,8 @@ header .subtitle { color: var(--muted); font-size: 1.05rem; }
         </div>
         <div class="mirror-result" id="mirrorResult" style="display:none;">
           <div class="mirror-grid" id="mirrorGrid"></div>
+          <div class="np-xref" id="npMirrorXref" hidden></div>
+
         </div>
       </div>
 
@@ -1177,6 +1229,8 @@ header .subtitle { color: var(--muted); font-size: 1.05rem; }
   <div class="disclaimer">
     课程项目体验原型 · 示例不属于实验数据，分析结果仍需自行核查
   </div>
+  <div class="np-modal-overlay" id="npEvidenceModal" aria-hidden="true"></div>
+
 </div>
 
 <script>

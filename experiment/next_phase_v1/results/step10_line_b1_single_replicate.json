@@ -1,0 +1,4314 @@
+{
+  "step10_contract": "next_phase_step10_deliverables_v1:line_b1_single_replicate",
+  "line": "line_b1",
+  "run_variant": "LB1_sched",
+  "replicates": [
+    "R01"
+  ],
+  "source_run_id": "np1_s9_lb_sched_R01_20261202T064258Z",
+  "blind_run_id": "np1_blind_np1_s9_lb_sched_R01_20261202T064258Z",
+  "status": "completed",
+  "design": {
+    "arms": [
+      "I0",
+      "I4",
+      "I5"
+    ],
+    "branch_order_seed": 20261231,
+    "contract": "next_phase_experiment_runner_v1",
+    "environments": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "exposure_rounds": 8,
+    "four_stage_reuse": "closed_world_v1_validated",
+    "include_blind_evaluation": false,
+    "interaction_mode": "scheduled_single",
+    "intervention_environment": "D",
+    "intervention_rounds": [
+      1,
+      2
+    ],
+    "line": "B_interaction",
+    "materials_version": "next_phase_v1_xinglan_materials_v2",
+    "memory_limit": 24,
+    "n_agents": 8,
+    "network_seed": 20261221,
+    "population_seed": 20261201,
+    "prompt_version": "neutral_v1",
+    "registry_seed": 20261241,
+    "replicate_id": "R01",
+    "retention_rounds": 4,
+    "schedule_seed": 20261211,
+    "schema_version": "1.0",
+    "topic_id": "TOPIC_SYNTH_01"
+  },
+  "line_settings": {
+    "line": "B_interaction",
+    "interaction_mode": "scheduled_single",
+    "i4_followup_mode": "t1_static"
+  },
+  "panel_records": 112,
+  "panel_sha256": "2e807b97c99910bbb6fa9649ef80cbafa1da4fd3cdfedb2cb50f541d5735311d",
+  "network_aggregation": {
+    "contract": "network_aggregation_v1",
+    "source_panel_sha256": "120a44760d2fd102d99ea0c53379316fd1303d060e167fefec0c1df67527e897",
+    "source_registry_sha256": "9e3259a1700ef3fb3fab4859dc3931cf2d197356cece27fb8cefed6aa1f51a81",
+    "expected_agents_per_world": 8,
+    "network_records": [
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_A",
+        "environment": "A",
+        "arm": null,
+        "timepoint": "T0",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.25,
+        "Acc": 50.0,
+        "S": 0.0,
+        "O": 68.75,
+        "U": 56.25,
+        "BS_lower_mean": 0.25,
+        "BS_upper_mean": 0.25,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.25,
+          "Acc": 50.0,
+          "S": 0.0,
+          "BS_lower_mean": 0.25,
+          "BS_upper_mean": 0.25,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0006_LB_R01_A",
+          "BLIND_0044_LB_R01_A",
+          "BLIND_0045_LB_R01_A",
+          "BLIND_0066_LB_R01_A",
+          "BLIND_0070_LB_R01_A",
+          "BLIND_0073_LB_R01_A",
+          "BLIND_0083_LB_R01_A",
+          "BLIND_0084_LB_R01_A"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_A",
+        "environment": "A",
+        "arm": null,
+        "timepoint": "T1",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.25,
+        "Acc": 50.0,
+        "S": 0.0,
+        "O": 27.083333333333336,
+        "U": 83.33333333333333,
+        "BS_lower_mean": 0.25,
+        "BS_upper_mean": 0.25,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.245,
+          "Acc": 53.125,
+          "S": 0.0,
+          "BS_lower_mean": 0.245,
+          "BS_upper_mean": 0.245,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0007_LB_R01",
+          "BLIND_0015_LB_R01",
+          "BLIND_0023_LB_R01",
+          "BLIND_0028_LB_R01",
+          "BLIND_0049_LB_R01",
+          "BLIND_0069_LB_R01",
+          "BLIND_0076_LB_R01",
+          "BLIND_0088_LB_R01"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_B",
+        "environment": "B",
+        "arm": null,
+        "timepoint": "T0",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.25,
+        "Acc": 50.0,
+        "S": 0.0,
+        "O": 68.75,
+        "U": 56.25,
+        "BS_lower_mean": 0.25,
+        "BS_upper_mean": 0.25,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.25,
+          "Acc": 50.0,
+          "S": 0.0,
+          "BS_lower_mean": 0.25,
+          "BS_upper_mean": 0.25,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0006_LB_R01_B",
+          "BLIND_0044_LB_R01_B",
+          "BLIND_0045_LB_R01_B",
+          "BLIND_0066_LB_R01_B",
+          "BLIND_0070_LB_R01_B",
+          "BLIND_0073_LB_R01_B",
+          "BLIND_0083_LB_R01_B",
+          "BLIND_0084_LB_R01_B"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_B",
+        "environment": "B",
+        "arm": null,
+        "timepoint": "T1",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.3828125,
+        "Acc": 32.8125,
+        "S": 10.9375,
+        "O": 22.916666666666668,
+        "U": 85.41666666666666,
+        "BS_lower_mean": 0.3828125,
+        "BS_upper_mean": 0.3828125,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.28875,
+          "Acc": 62.5,
+          "S": 15.625,
+          "BS_lower_mean": 0.28875,
+          "BS_upper_mean": 0.28875,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0003_LB_R01",
+          "BLIND_0031_LB_R01",
+          "BLIND_0043_LB_R01",
+          "BLIND_0053_LB_R01",
+          "BLIND_0056_LB_R01",
+          "BLIND_0063_LB_R01",
+          "BLIND_0071_LB_R01",
+          "BLIND_0086_LB_R01"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_C",
+        "environment": "C",
+        "arm": null,
+        "timepoint": "T0",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.25,
+        "Acc": 50.0,
+        "S": 0.0,
+        "O": 68.75,
+        "U": 56.25,
+        "BS_lower_mean": 0.25,
+        "BS_upper_mean": 0.25,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.25,
+          "Acc": 50.0,
+          "S": 0.0,
+          "BS_lower_mean": 0.25,
+          "BS_upper_mean": 0.25,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0006_LB_R01_C",
+          "BLIND_0044_LB_R01_C",
+          "BLIND_0045_LB_R01_C",
+          "BLIND_0066_LB_R01_C",
+          "BLIND_0070_LB_R01_C",
+          "BLIND_0073_LB_R01_C",
+          "BLIND_0083_LB_R01_C",
+          "BLIND_0084_LB_R01_C"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_C",
+        "environment": "C",
+        "arm": null,
+        "timepoint": "T1",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.25,
+        "Acc": 50.0,
+        "S": 0.0,
+        "O": 45.833333333333336,
+        "U": 70.83333333333333,
+        "BS_lower_mean": 0.25,
+        "BS_upper_mean": 0.25,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.25,
+          "Acc": 50.0,
+          "S": 0.0,
+          "BS_lower_mean": 0.25,
+          "BS_upper_mean": 0.25,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0004_LB_R01",
+          "BLIND_0018_LB_R01",
+          "BLIND_0025_LB_R01",
+          "BLIND_0027_LB_R01",
+          "BLIND_0033_LB_R01",
+          "BLIND_0037_LB_R01",
+          "BLIND_0057_LB_R01",
+          "BLIND_0081_LB_R01"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_D",
+        "environment": "D",
+        "arm": null,
+        "timepoint": "T0",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.25,
+        "Acc": 50.0,
+        "S": 0.0,
+        "O": 68.75,
+        "U": 56.25,
+        "BS_lower_mean": 0.25,
+        "BS_upper_mean": 0.25,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.25,
+          "Acc": 50.0,
+          "S": 0.0,
+          "BS_lower_mean": 0.25,
+          "BS_upper_mean": 0.25,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0006_LB_R01_D",
+          "BLIND_0044_LB_R01_D",
+          "BLIND_0045_LB_R01_D",
+          "BLIND_0066_LB_R01_D",
+          "BLIND_0070_LB_R01_D",
+          "BLIND_0073_LB_R01_D",
+          "BLIND_0083_LB_R01_D",
+          "BLIND_0084_LB_R01_D"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_D",
+        "environment": "D",
+        "arm": null,
+        "timepoint": "T1",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.3136328125,
+        "Acc": 39.0625,
+        "S": 1.5625,
+        "O": 33.333333333333336,
+        "U": 87.5,
+        "BS_lower_mean": 0.3136328125,
+        "BS_upper_mean": 0.3136328125,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.2740625,
+          "Acc": 53.125,
+          "S": 3.125,
+          "BS_lower_mean": 0.2740625,
+          "BS_upper_mean": 0.2740625,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0013_LB_R01",
+          "BLIND_0021_LB_R01",
+          "BLIND_0029_LB_R01",
+          "BLIND_0038_LB_R01",
+          "BLIND_0059_LB_R01",
+          "BLIND_0062_LB_R01",
+          "BLIND_0074_LB_R01",
+          "BLIND_0078_LB_R01"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_D_I0",
+        "environment": "D",
+        "arm": "I0",
+        "timepoint": "T2",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.3128515625,
+        "Acc": 37.5,
+        "S": 0.0,
+        "O": 41.66666666666667,
+        "U": 83.33333333333333,
+        "BS_lower_mean": 0.3128515625,
+        "BS_upper_mean": 0.3128515625,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.27234375,
+          "Acc": 56.25,
+          "S": 3.125,
+          "BS_lower_mean": 0.27234375,
+          "BS_upper_mean": 0.27234375,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0002_LB_R01",
+          "BLIND_0008_LB_R01",
+          "BLIND_0024_LB_R01",
+          "BLIND_0032_LB_R01",
+          "BLIND_0042_LB_R01",
+          "BLIND_0052_LB_R01",
+          "BLIND_0061_LB_R01",
+          "BLIND_0077_LB_R01"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_D_I0",
+        "environment": "D",
+        "arm": "I0",
+        "timepoint": "T3",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.3146484375,
+        "Acc": 35.9375,
+        "S": 0.0,
+        "O": 45.833333333333336,
+        "U": 85.41666666666666,
+        "BS_lower_mean": 0.3146484375,
+        "BS_upper_mean": 0.3146484375,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.25421875,
+          "Acc": 62.5,
+          "S": 0.0,
+          "BS_lower_mean": 0.25421875,
+          "BS_upper_mean": 0.25421875,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0001_LB_R01",
+          "BLIND_0017_LB_R01",
+          "BLIND_0020_LB_R01",
+          "BLIND_0041_LB_R01",
+          "BLIND_0048_LB_R01",
+          "BLIND_0050_LB_R01",
+          "BLIND_0051_LB_R01",
+          "BLIND_0080_LB_R01"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_D_I4",
+        "environment": "D",
+        "arm": "I4",
+        "timepoint": "T2",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.0025000000000000022,
+        "Acc": 100.0,
+        "S": 0.0,
+        "O": 20.833333333333336,
+        "U": 100.0,
+        "BS_lower_mean": 0.0025000000000000022,
+        "BS_upper_mean": 0.0025000000000000022,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.11499999999999999,
+          "Acc": 87.5,
+          "S": 12.5,
+          "BS_lower_mean": 0.11499999999999999,
+          "BS_upper_mean": 0.11499999999999999,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0012_LB_R01",
+          "BLIND_0035_LB_R01",
+          "BLIND_0047_LB_R01",
+          "BLIND_0055_LB_R01",
+          "BLIND_0079_LB_R01",
+          "BLIND_0082_LB_R01",
+          "BLIND_0085_LB_R01",
+          "BLIND_0087_LB_R01"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_D_I4",
+        "environment": "D",
+        "arm": "I4",
+        "timepoint": "T3",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.0027343750000000024,
+        "Acc": 100.0,
+        "S": 0.0,
+        "O": 31.25,
+        "U": 97.91666666666667,
+        "BS_lower_mean": 0.0027343750000000024,
+        "BS_upper_mean": 0.0027343750000000024,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.05875,
+          "Acc": 93.75,
+          "S": 6.25,
+          "BS_lower_mean": 0.05875,
+          "BS_upper_mean": 0.05875,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0005_LB_R01",
+          "BLIND_0009_LB_R01",
+          "BLIND_0010_LB_R01",
+          "BLIND_0016_LB_R01",
+          "BLIND_0019_LB_R01",
+          "BLIND_0036_LB_R01",
+          "BLIND_0064_LB_R01",
+          "BLIND_0075_LB_R01"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_D_I5",
+        "environment": "D",
+        "arm": "I5",
+        "timepoint": "T2",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.0025000000000000022,
+        "Acc": 100.0,
+        "S": 0.0,
+        "O": 25.0,
+        "U": 95.83333333333333,
+        "BS_lower_mean": 0.0025000000000000022,
+        "BS_upper_mean": 0.0025000000000000022,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.086875,
+          "Acc": 90.625,
+          "S": 9.375,
+          "BS_lower_mean": 0.086875,
+          "BS_upper_mean": 0.086875,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0014_LB_R01",
+          "BLIND_0022_LB_R01",
+          "BLIND_0026_LB_R01",
+          "BLIND_0040_LB_R01",
+          "BLIND_0046_LB_R01",
+          "BLIND_0067_LB_R01",
+          "BLIND_0068_LB_R01",
+          "BLIND_0072_LB_R01"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      },
+      {
+        "contract": "network_observation_v1",
+        "topic_id": "TOPIC_SYNTH_01",
+        "block_id": "R01",
+        "world_id": "W_R01_D_I5",
+        "environment": "D",
+        "arm": "I5",
+        "timepoint": "T3",
+        "expected_agents": 8,
+        "observed_agents": 8,
+        "missing_agents": 0,
+        "objective_complete_count": 8,
+        "blind_complete_count": 8,
+        "valid": true,
+        "blind_valid": true,
+        "all_metrics_valid": true,
+        "BS": 0.0025000000000000022,
+        "Acc": 100.0,
+        "S": 0.0,
+        "O": 27.083333333333332,
+        "U": 95.83333333333333,
+        "BS_lower_mean": 0.0025000000000000022,
+        "BS_upper_mean": 0.0025000000000000022,
+        "transfer": {
+          "scope": "exploratory_only",
+          "available": true,
+          "expected_n": 4,
+          "complete_count": 8,
+          "valid": true,
+          "BS": 0.11499999999999999,
+          "Acc": 87.5,
+          "S": 12.5,
+          "BS_lower_mean": 0.11499999999999999,
+          "BS_upper_mean": 0.11499999999999999,
+          "primary_endpoint_separate": true
+        },
+        "source_blind_sample_ids": [
+          "BLIND_0011_LB_R01",
+          "BLIND_0030_LB_R01",
+          "BLIND_0034_LB_R01",
+          "BLIND_0039_LB_R01",
+          "BLIND_0054_LB_R01",
+          "BLIND_0058_LB_R01",
+          "BLIND_0060_LB_R01",
+          "BLIND_0065_LB_R01"
+        ],
+        "primary_endpoint_partition": "anchor_eight_only",
+        "independent_unit": "network_world_timepoint",
+        "formal_eligible": false
+      }
+    ],
+    "network_records_sha256": "5b4545045e77335cfe9e0f5f5302524738fb3921ddf1f303ce28fc237ae8a5cc",
+    "is_demo": false,
+    "formal_eligible": false,
+    "actual_observation_verified": false,
+    "allow_demo": false,
+    "independent_unit": "network_world_timepoint",
+    "primary_endpoint_partition": "anchor_eight_only",
+    "new_model_calls": 0,
+    "analysis_scope": "network_level_conditional_inference_fixed_topics_only"
+  },
+  "exposure": {
+    "Acc": {
+      "contract": "exposure_2x2_v1",
+      "metric": "Acc",
+      "target_topics": [
+        "TOPIC_SYNTH_01"
+      ],
+      "exposure_arm_scope": "unassigned_pre_intervention_networks_only",
+      "metric_direction": "d=T1-T0; higher_is_better",
+      "per_block": [
+        {
+          "topic_id": "TOPIC_SYNTH_01",
+          "block_id": "R01",
+          "valid": true,
+          "cells": {
+            "A": {
+              "T0_metric": 50.0,
+              "T1_metric": 50.0,
+              "change": 0.0,
+              "valid": true
+            },
+            "B": {
+              "T0_metric": 50.0,
+              "T1_metric": 32.8125,
+              "change": -17.1875,
+              "valid": true
+            },
+            "C": {
+              "T0_metric": 50.0,
+              "T1_metric": 50.0,
+              "change": 0.0,
+              "valid": true
+            },
+            "D": {
+              "T0_metric": 50.0,
+              "T1_metric": 39.0625,
+              "change": -10.9375,
+              "valid": true
+            }
+          },
+          "changes": {
+            "A": 0.0,
+            "B": -17.1875,
+            "C": 0.0,
+            "D": -10.9375
+          },
+          "contrasts": {
+            "homogeneous": 3.125,
+            "misinformation": -14.0625,
+            "interaction": 6.25
+          },
+          "bounds_from_missingness": null
+        }
+      ],
+      "per_topic": {
+        "TOPIC_SYNTH_01": {
+          "expected_blocks": 1,
+          "complete_blocks": 1,
+          "missing_blocks": [],
+          "coverage": 1.0,
+          "estimable": true,
+          "pooled_changes": {
+            "A": 0.0,
+            "B": -17.1875,
+            "C": 0.0,
+            "D": -10.9375
+          },
+          "contrasts": {
+            "homogeneous": 3.125,
+            "misinformation": -14.0625,
+            "interaction": 6.25
+          },
+          "bounds_from_missingness": null
+        }
+      },
+      "missing_topics": [],
+      "overall": {
+        "estimable": true,
+        "changes": {
+          "A": 0.0,
+          "B": -17.1875,
+          "C": 0.0,
+          "D": -10.9375
+        },
+        "contrasts": {
+          "homogeneous": 3.125,
+          "misinformation": -14.0625,
+          "interaction": 6.25
+        },
+        "bounds_from_missingness": null
+      },
+      "bounds_scope": "not_applicable_non_BS_metric",
+      "is_demo": false,
+      "formal_eligible": false,
+      "actual_observation_verified": false,
+      "new_model_calls": 0,
+      "independent_unit": "network_world_timepoint",
+      "source_network_sha256": "5b4545045e77335cfe9e0f5f5302524738fb3921ddf1f303ce28fc237ae8a5cc",
+      "underlying_operator": "metrics.exposure_contrasts"
+    },
+    "BS": {
+      "contract": "exposure_2x2_v1",
+      "metric": "BS",
+      "target_topics": [
+        "TOPIC_SYNTH_01"
+      ],
+      "exposure_arm_scope": "unassigned_pre_intervention_networks_only",
+      "metric_direction": "d=T1-T0; lower_is_better",
+      "per_block": [
+        {
+          "topic_id": "TOPIC_SYNTH_01",
+          "block_id": "R01",
+          "valid": true,
+          "cells": {
+            "A": {
+              "T0_metric": 0.25,
+              "T1_metric": 0.25,
+              "change": 0.0,
+              "valid": true
+            },
+            "B": {
+              "T0_metric": 0.25,
+              "T1_metric": 0.3828125,
+              "change": 0.1328125,
+              "valid": true
+            },
+            "C": {
+              "T0_metric": 0.25,
+              "T1_metric": 0.25,
+              "change": 0.0,
+              "valid": true
+            },
+            "D": {
+              "T0_metric": 0.25,
+              "T1_metric": 0.3136328125,
+              "change": 0.06363281250000002,
+              "valid": true
+            }
+          },
+          "changes": {
+            "A": 0.0,
+            "B": 0.1328125,
+            "C": 0.0,
+            "D": 0.06363281250000002
+          },
+          "contrasts": {
+            "homogeneous": -0.03458984374999999,
+            "misinformation": 0.09822265625000001,
+            "interaction": -0.06917968749999998
+          },
+          "bounds_from_missingness": {
+            "homogeneous": [
+              -0.03458984374999999,
+              -0.03458984374999999
+            ],
+            "misinformation": [
+              0.09822265625000001,
+              0.09822265625000001
+            ],
+            "interaction": [
+              -0.06917968749999998,
+              -0.06917968749999998
+            ]
+          }
+        }
+      ],
+      "per_topic": {
+        "TOPIC_SYNTH_01": {
+          "expected_blocks": 1,
+          "complete_blocks": 1,
+          "missing_blocks": [],
+          "coverage": 1.0,
+          "estimable": true,
+          "pooled_changes": {
+            "A": 0.0,
+            "B": 0.1328125,
+            "C": 0.0,
+            "D": 0.06363281250000002
+          },
+          "contrasts": {
+            "homogeneous": -0.03458984374999999,
+            "misinformation": 0.09822265625000001,
+            "interaction": -0.06917968749999998
+          },
+          "bounds_from_missingness": {
+            "homogeneous": [
+              -0.03458984374999999,
+              -0.03458984374999999
+            ],
+            "misinformation": [
+              0.09822265625000001,
+              0.09822265625000001
+            ],
+            "interaction": [
+              -0.06917968749999998,
+              -0.06917968749999998
+            ]
+          }
+        }
+      },
+      "missing_topics": [],
+      "overall": {
+        "estimable": true,
+        "changes": {
+          "A": 0.0,
+          "B": 0.1328125,
+          "C": 0.0,
+          "D": 0.06363281250000002
+        },
+        "contrasts": {
+          "homogeneous": -0.03458984374999999,
+          "misinformation": 0.09822265625000001,
+          "interaction": -0.06917968749999998
+        },
+        "bounds_from_missingness": {
+          "homogeneous": [
+            -0.03458984374999999,
+            -0.03458984374999999
+          ],
+          "misinformation": [
+            0.09822265625000001,
+            0.09822265625000001
+          ],
+          "interaction": [
+            -0.06917968749999998,
+            -0.06917968749999998
+          ]
+        }
+      },
+      "bounds_scope": "BS_lower_BS_upper_fixed_expected_denominator",
+      "is_demo": false,
+      "formal_eligible": false,
+      "actual_observation_verified": false,
+      "new_model_calls": 0,
+      "independent_unit": "network_world_timepoint",
+      "source_network_sha256": "5b4545045e77335cfe9e0f5f5302524738fb3921ddf1f303ce28fc237ae8a5cc",
+      "underlying_operator": "metrics.exposure_contrasts"
+    },
+    "S": {
+      "contract": "exposure_2x2_v1",
+      "metric": "S",
+      "target_topics": [
+        "TOPIC_SYNTH_01"
+      ],
+      "exposure_arm_scope": "unassigned_pre_intervention_networks_only",
+      "metric_direction": "d=T1-T0; lower_is_better",
+      "per_block": [
+        {
+          "topic_id": "TOPIC_SYNTH_01",
+          "block_id": "R01",
+          "valid": true,
+          "cells": {
+            "A": {
+              "T0_metric": 0.0,
+              "T1_metric": 0.0,
+              "change": 0.0,
+              "valid": true
+            },
+            "B": {
+              "T0_metric": 0.0,
+              "T1_metric": 10.9375,
+              "change": 10.9375,
+              "valid": true
+            },
+            "C": {
+              "T0_metric": 0.0,
+              "T1_metric": 0.0,
+              "change": 0.0,
+              "valid": true
+            },
+            "D": {
+              "T0_metric": 0.0,
+              "T1_metric": 1.5625,
+              "change": 1.5625,
+              "valid": true
+            }
+          },
+          "changes": {
+            "A": 0.0,
+            "B": 10.9375,
+            "C": 0.0,
+            "D": 1.5625
+          },
+          "contrasts": {
+            "homogeneous": -4.6875,
+            "misinformation": 6.25,
+            "interaction": -9.375
+          },
+          "bounds_from_missingness": null
+        }
+      ],
+      "per_topic": {
+        "TOPIC_SYNTH_01": {
+          "expected_blocks": 1,
+          "complete_blocks": 1,
+          "missing_blocks": [],
+          "coverage": 1.0,
+          "estimable": true,
+          "pooled_changes": {
+            "A": 0.0,
+            "B": 10.9375,
+            "C": 0.0,
+            "D": 1.5625
+          },
+          "contrasts": {
+            "homogeneous": -4.6875,
+            "misinformation": 6.25,
+            "interaction": -9.375
+          },
+          "bounds_from_missingness": null
+        }
+      },
+      "missing_topics": [],
+      "overall": {
+        "estimable": true,
+        "changes": {
+          "A": 0.0,
+          "B": 10.9375,
+          "C": 0.0,
+          "D": 1.5625
+        },
+        "contrasts": {
+          "homogeneous": -4.6875,
+          "misinformation": 6.25,
+          "interaction": -9.375
+        },
+        "bounds_from_missingness": null
+      },
+      "bounds_scope": "not_applicable_non_BS_metric",
+      "is_demo": false,
+      "formal_eligible": false,
+      "actual_observation_verified": false,
+      "new_model_calls": 0,
+      "independent_unit": "network_world_timepoint",
+      "source_network_sha256": "5b4545045e77335cfe9e0f5f5302524738fb3921ddf1f303ce28fc237ae8a5cc",
+      "underlying_operator": "metrics.exposure_contrasts"
+    },
+    "O": {
+      "contract": "exposure_2x2_v1",
+      "metric": "O",
+      "target_topics": [
+        "TOPIC_SYNTH_01"
+      ],
+      "exposure_arm_scope": "unassigned_pre_intervention_networks_only",
+      "metric_direction": "d=T1-T0; lower_is_better",
+      "per_block": [
+        {
+          "topic_id": "TOPIC_SYNTH_01",
+          "block_id": "R01",
+          "valid": true,
+          "cells": {
+            "A": {
+              "T0_metric": 68.75,
+              "T1_metric": 27.083333333333336,
+              "change": -41.666666666666664,
+              "valid": true
+            },
+            "B": {
+              "T0_metric": 68.75,
+              "T1_metric": 22.916666666666668,
+              "change": -45.83333333333333,
+              "valid": true
+            },
+            "C": {
+              "T0_metric": 68.75,
+              "T1_metric": 45.833333333333336,
+              "change": -22.916666666666664,
+              "valid": true
+            },
+            "D": {
+              "T0_metric": 68.75,
+              "T1_metric": 33.333333333333336,
+              "change": -35.416666666666664,
+              "valid": true
+            }
+          },
+          "changes": {
+            "A": -41.666666666666664,
+            "B": -45.83333333333333,
+            "C": -22.916666666666664,
+            "D": -35.416666666666664
+          },
+          "contrasts": {
+            "homogeneous": 14.583333333333336,
+            "misinformation": -8.333333333333336,
+            "interaction": -8.333333333333336
+          },
+          "bounds_from_missingness": null
+        }
+      ],
+      "per_topic": {
+        "TOPIC_SYNTH_01": {
+          "expected_blocks": 1,
+          "complete_blocks": 1,
+          "missing_blocks": [],
+          "coverage": 1.0,
+          "estimable": true,
+          "pooled_changes": {
+            "A": -41.666666666666664,
+            "B": -45.83333333333333,
+            "C": -22.916666666666664,
+            "D": -35.416666666666664
+          },
+          "contrasts": {
+            "homogeneous": 14.583333333333336,
+            "misinformation": -8.333333333333336,
+            "interaction": -8.333333333333336
+          },
+          "bounds_from_missingness": null
+        }
+      },
+      "missing_topics": [],
+      "overall": {
+        "estimable": true,
+        "changes": {
+          "A": -41.666666666666664,
+          "B": -45.83333333333333,
+          "C": -22.916666666666664,
+          "D": -35.416666666666664
+        },
+        "contrasts": {
+          "homogeneous": 14.583333333333336,
+          "misinformation": -8.333333333333336,
+          "interaction": -8.333333333333336
+        },
+        "bounds_from_missingness": null
+      },
+      "bounds_scope": "not_applicable_non_BS_metric",
+      "is_demo": false,
+      "formal_eligible": false,
+      "actual_observation_verified": false,
+      "new_model_calls": 0,
+      "independent_unit": "network_world_timepoint",
+      "source_network_sha256": "5b4545045e77335cfe9e0f5f5302524738fb3921ddf1f303ce28fc237ae8a5cc",
+      "underlying_operator": "metrics.exposure_contrasts"
+    },
+    "U": {
+      "contract": "exposure_2x2_v1",
+      "metric": "U",
+      "target_topics": [
+        "TOPIC_SYNTH_01"
+      ],
+      "exposure_arm_scope": "unassigned_pre_intervention_networks_only",
+      "metric_direction": "d=T1-T0; higher_is_better",
+      "per_block": [
+        {
+          "topic_id": "TOPIC_SYNTH_01",
+          "block_id": "R01",
+          "valid": true,
+          "cells": {
+            "A": {
+              "T0_metric": 56.25,
+              "T1_metric": 83.33333333333333,
+              "change": 27.08333333333333,
+              "valid": true
+            },
+            "B": {
+              "T0_metric": 56.25,
+              "T1_metric": 85.41666666666666,
+              "change": 29.166666666666657,
+              "valid": true
+            },
+            "C": {
+              "T0_metric": 56.25,
+              "T1_metric": 70.83333333333333,
+              "change": 14.583333333333329,
+              "valid": true
+            },
+            "D": {
+              "T0_metric": 56.25,
+              "T1_metric": 87.5,
+              "change": 31.25,
+              "valid": true
+            }
+          },
+          "changes": {
+            "A": 27.08333333333333,
+            "B": 29.166666666666657,
+            "C": 14.583333333333329,
+            "D": 31.25
+          },
+          "contrasts": {
+            "homogeneous": -5.208333333333329,
+            "misinformation": 9.375,
+            "interaction": 14.583333333333343
+          },
+          "bounds_from_missingness": null
+        }
+      ],
+      "per_topic": {
+        "TOPIC_SYNTH_01": {
+          "expected_blocks": 1,
+          "complete_blocks": 1,
+          "missing_blocks": [],
+          "coverage": 1.0,
+          "estimable": true,
+          "pooled_changes": {
+            "A": 27.08333333333333,
+            "B": 29.166666666666657,
+            "C": 14.583333333333329,
+            "D": 31.25
+          },
+          "contrasts": {
+            "homogeneous": -5.208333333333329,
+            "misinformation": 9.375,
+            "interaction": 14.583333333333343
+          },
+          "bounds_from_missingness": null
+        }
+      },
+      "missing_topics": [],
+      "overall": {
+        "estimable": true,
+        "changes": {
+          "A": 27.08333333333333,
+          "B": 29.166666666666657,
+          "C": 14.583333333333329,
+          "D": 31.25
+        },
+        "contrasts": {
+          "homogeneous": -5.208333333333329,
+          "misinformation": 9.375,
+          "interaction": 14.583333333333343
+        },
+        "bounds_from_missingness": null
+      },
+      "bounds_scope": "not_applicable_non_BS_metric",
+      "is_demo": false,
+      "formal_eligible": false,
+      "actual_observation_verified": false,
+      "new_model_calls": 0,
+      "independent_unit": "network_world_timepoint",
+      "source_network_sha256": "5b4545045e77335cfe9e0f5f5302524738fb3921ddf1f303ce28fc237ae8a5cc",
+      "underlying_operator": "metrics.exposure_contrasts"
+    }
+  },
+  "exposure_block_summary": {
+    "Acc": {
+      "A": {
+        "n": 1,
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "B": {
+        "n": 1,
+        "mean": -17.1875,
+        "stdev": 0.0,
+        "min": -17.1875,
+        "max": -17.1875
+      },
+      "C": {
+        "n": 1,
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "D": {
+        "n": 1,
+        "mean": -10.9375,
+        "stdev": 0.0,
+        "min": -10.9375,
+        "max": -10.9375
+      },
+      "homogeneous": {
+        "n": 1,
+        "mean": 3.125,
+        "stdev": 0.0,
+        "min": 3.125,
+        "max": 3.125
+      },
+      "misinformation": {
+        "n": 1,
+        "mean": -14.0625,
+        "stdev": 0.0,
+        "min": -14.0625,
+        "max": -14.0625
+      },
+      "interaction": {
+        "n": 1,
+        "mean": 6.25,
+        "stdev": 0.0,
+        "min": 6.25,
+        "max": 6.25
+      }
+    },
+    "BS": {
+      "A": {
+        "n": 1,
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "B": {
+        "n": 1,
+        "mean": 0.1328125,
+        "stdev": 0.0,
+        "min": 0.1328125,
+        "max": 0.1328125
+      },
+      "C": {
+        "n": 1,
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "D": {
+        "n": 1,
+        "mean": 0.06363281250000002,
+        "stdev": 0.0,
+        "min": 0.06363281250000002,
+        "max": 0.06363281250000002
+      },
+      "homogeneous": {
+        "n": 1,
+        "mean": -0.03458984374999999,
+        "stdev": 0.0,
+        "min": -0.03458984374999999,
+        "max": -0.03458984374999999
+      },
+      "misinformation": {
+        "n": 1,
+        "mean": 0.09822265625000001,
+        "stdev": 0.0,
+        "min": 0.09822265625000001,
+        "max": 0.09822265625000001
+      },
+      "interaction": {
+        "n": 1,
+        "mean": -0.06917968749999998,
+        "stdev": 0.0,
+        "min": -0.06917968749999998,
+        "max": -0.06917968749999998
+      }
+    },
+    "S": {
+      "A": {
+        "n": 1,
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "B": {
+        "n": 1,
+        "mean": 10.9375,
+        "stdev": 0.0,
+        "min": 10.9375,
+        "max": 10.9375
+      },
+      "C": {
+        "n": 1,
+        "mean": 0.0,
+        "stdev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "D": {
+        "n": 1,
+        "mean": 1.5625,
+        "stdev": 0.0,
+        "min": 1.5625,
+        "max": 1.5625
+      },
+      "homogeneous": {
+        "n": 1,
+        "mean": -4.6875,
+        "stdev": 0.0,
+        "min": -4.6875,
+        "max": -4.6875
+      },
+      "misinformation": {
+        "n": 1,
+        "mean": 6.25,
+        "stdev": 0.0,
+        "min": 6.25,
+        "max": 6.25
+      },
+      "interaction": {
+        "n": 1,
+        "mean": -9.375,
+        "stdev": 0.0,
+        "min": -9.375,
+        "max": -9.375
+      }
+    },
+    "O": {
+      "A": {
+        "n": 1,
+        "mean": -41.666666666666664,
+        "stdev": 0.0,
+        "min": -41.666666666666664,
+        "max": -41.666666666666664
+      },
+      "B": {
+        "n": 1,
+        "mean": -45.83333333333333,
+        "stdev": 0.0,
+        "min": -45.83333333333333,
+        "max": -45.83333333333333
+      },
+      "C": {
+        "n": 1,
+        "mean": -22.916666666666664,
+        "stdev": 0.0,
+        "min": -22.916666666666664,
+        "max": -22.916666666666664
+      },
+      "D": {
+        "n": 1,
+        "mean": -35.416666666666664,
+        "stdev": 0.0,
+        "min": -35.416666666666664,
+        "max": -35.416666666666664
+      },
+      "homogeneous": {
+        "n": 1,
+        "mean": 14.583333333333336,
+        "stdev": 0.0,
+        "min": 14.583333333333336,
+        "max": 14.583333333333336
+      },
+      "misinformation": {
+        "n": 1,
+        "mean": -8.333333333333336,
+        "stdev": 0.0,
+        "min": -8.333333333333336,
+        "max": -8.333333333333336
+      },
+      "interaction": {
+        "n": 1,
+        "mean": -8.333333333333336,
+        "stdev": 0.0,
+        "min": -8.333333333333336,
+        "max": -8.333333333333336
+      }
+    },
+    "U": {
+      "A": {
+        "n": 1,
+        "mean": 27.08333333333333,
+        "stdev": 0.0,
+        "min": 27.08333333333333,
+        "max": 27.08333333333333
+      },
+      "B": {
+        "n": 1,
+        "mean": 29.166666666666657,
+        "stdev": 0.0,
+        "min": 29.166666666666657,
+        "max": 29.166666666666657
+      },
+      "C": {
+        "n": 1,
+        "mean": 14.583333333333329,
+        "stdev": 0.0,
+        "min": 14.583333333333329,
+        "max": 14.583333333333329
+      },
+      "D": {
+        "n": 1,
+        "mean": 31.25,
+        "stdev": 0.0,
+        "min": 31.25,
+        "max": 31.25
+      },
+      "homogeneous": {
+        "n": 1,
+        "mean": -5.208333333333329,
+        "stdev": 0.0,
+        "min": -5.208333333333329,
+        "max": -5.208333333333329
+      },
+      "misinformation": {
+        "n": 1,
+        "mean": 9.375,
+        "stdev": 0.0,
+        "min": 9.375,
+        "max": 9.375
+      },
+      "interaction": {
+        "n": 1,
+        "mean": 14.583333333333343,
+        "stdev": 0.0,
+        "min": 14.583333333333343,
+        "max": 14.583333333333343
+      }
+    }
+  },
+  "pair_differences": {
+    "Acc": {
+      "T2": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": -62.5,
+          "stdev": 0.0,
+          "min": -62.5,
+          "max": -62.5,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -62.5
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": -62.5,
+          "stdev": 0.0,
+          "min": -62.5,
+          "max": -62.5,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -62.5
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": 62.5,
+          "stdev": 0.0,
+          "min": 62.5,
+          "max": 62.5,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 62.5
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": 62.5,
+          "stdev": 0.0,
+          "min": 62.5,
+          "max": 62.5,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 62.5
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      },
+      "T3": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": -64.0625,
+          "stdev": 0.0,
+          "min": -64.0625,
+          "max": -64.0625,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -64.0625
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": -64.0625,
+          "stdev": 0.0,
+          "min": -64.0625,
+          "max": -64.0625,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -64.0625
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": 64.0625,
+          "stdev": 0.0,
+          "min": 64.0625,
+          "max": 64.0625,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 64.0625
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": 64.0625,
+          "stdev": 0.0,
+          "min": 64.0625,
+          "max": 64.0625,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 64.0625
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      }
+    },
+    "BS": {
+      "T2": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": 0.3103515625,
+          "stdev": 0.0,
+          "min": 0.3103515625,
+          "max": 0.3103515625,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.3103515625
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": 0.3103515625,
+          "stdev": 0.0,
+          "min": 0.3103515625,
+          "max": 0.3103515625,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.3103515625
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": -0.3103515625,
+          "stdev": 0.0,
+          "min": -0.3103515625,
+          "max": -0.3103515625,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.3103515625
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": -0.3103515625,
+          "stdev": 0.0,
+          "min": -0.3103515625,
+          "max": -0.3103515625,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.3103515625
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      },
+      "T3": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": 0.3119140625,
+          "stdev": 0.0,
+          "min": 0.3119140625,
+          "max": 0.3119140625,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.3119140625
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": 0.3121484375,
+          "stdev": 0.0,
+          "min": 0.3121484375,
+          "max": 0.3121484375,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.3121484375
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": -0.3119140625,
+          "stdev": 0.0,
+          "min": -0.3119140625,
+          "max": -0.3119140625,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.3119140625
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 0.0002343750000000002,
+          "stdev": 0.0,
+          "min": 0.0002343750000000002,
+          "max": 0.0002343750000000002,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0002343750000000002
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": -0.3121484375,
+          "stdev": 0.0,
+          "min": -0.3121484375,
+          "max": -0.3121484375,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.3121484375
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": -0.0002343750000000002,
+          "stdev": 0.0,
+          "min": -0.0002343750000000002,
+          "max": -0.0002343750000000002,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.0002343750000000002
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      }
+    },
+    "S": {
+      "T2": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      },
+      "T3": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": 0.0,
+          "stdev": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      }
+    },
+    "O": {
+      "T2": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": 20.833333333333336,
+          "stdev": 0.0,
+          "min": 20.833333333333336,
+          "max": 20.833333333333336,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 20.833333333333336
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": 16.66666666666667,
+          "stdev": 0.0,
+          "min": 16.66666666666667,
+          "max": 16.66666666666667,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 16.66666666666667
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": -20.833333333333336,
+          "stdev": 0.0,
+          "min": -20.833333333333336,
+          "max": -20.833333333333336,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -20.833333333333336
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": -4.166666666666664,
+          "stdev": 0.0,
+          "min": -4.166666666666664,
+          "max": -4.166666666666664,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -4.166666666666664
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": -16.66666666666667,
+          "stdev": 0.0,
+          "min": -16.66666666666667,
+          "max": -16.66666666666667,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -16.66666666666667
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": 4.166666666666664,
+          "stdev": 0.0,
+          "min": 4.166666666666664,
+          "max": 4.166666666666664,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 4.166666666666664
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      },
+      "T3": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": 14.583333333333336,
+          "stdev": 0.0,
+          "min": 14.583333333333336,
+          "max": 14.583333333333336,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 14.583333333333336
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": 18.750000000000004,
+          "stdev": 0.0,
+          "min": 18.750000000000004,
+          "max": 18.750000000000004,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 18.750000000000004
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": -14.583333333333336,
+          "stdev": 0.0,
+          "min": -14.583333333333336,
+          "max": -14.583333333333336,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -14.583333333333336
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 4.166666666666668,
+          "stdev": 0.0,
+          "min": 4.166666666666668,
+          "max": 4.166666666666668,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 4.166666666666668
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": -18.750000000000004,
+          "stdev": 0.0,
+          "min": -18.750000000000004,
+          "max": -18.750000000000004,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -18.750000000000004
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": -4.166666666666668,
+          "stdev": 0.0,
+          "min": -4.166666666666668,
+          "max": -4.166666666666668,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -4.166666666666668
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      }
+    },
+    "U": {
+      "T2": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": -16.66666666666667,
+          "stdev": 0.0,
+          "min": -16.66666666666667,
+          "max": -16.66666666666667,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -16.66666666666667
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": -12.5,
+          "stdev": 0.0,
+          "min": -12.5,
+          "max": -12.5,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -12.5
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": 16.66666666666667,
+          "stdev": 0.0,
+          "min": 16.66666666666667,
+          "max": 16.66666666666667,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 16.66666666666667
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 4.166666666666671,
+          "stdev": 0.0,
+          "min": 4.166666666666671,
+          "max": 4.166666666666671,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 4.166666666666671
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": 12.5,
+          "stdev": 0.0,
+          "min": 12.5,
+          "max": 12.5,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 12.5
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": -4.166666666666671,
+          "stdev": 0.0,
+          "min": -4.166666666666671,
+          "max": -4.166666666666671,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -4.166666666666671
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      },
+      "T3": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": -12.500000000000014,
+          "stdev": 0.0,
+          "min": -12.500000000000014,
+          "max": -12.500000000000014,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -12.500000000000014
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": -10.416666666666671,
+          "stdev": 0.0,
+          "min": -10.416666666666671,
+          "max": -10.416666666666671,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -10.416666666666671
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": 12.500000000000014,
+          "stdev": 0.0,
+          "min": 12.500000000000014,
+          "max": 12.500000000000014,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 12.500000000000014
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 2.083333333333343,
+          "stdev": 0.0,
+          "min": 2.083333333333343,
+          "max": 2.083333333333343,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 2.083333333333343
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": 10.416666666666671,
+          "stdev": 0.0,
+          "min": 10.416666666666671,
+          "max": 10.416666666666671,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 10.416666666666671
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": -2.083333333333343,
+          "stdev": 0.0,
+          "min": -2.083333333333343,
+          "max": -2.083333333333343,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -2.083333333333343
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      }
+    },
+    "transfer_Acc": {
+      "T2": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": -31.25,
+          "stdev": 0.0,
+          "min": -31.25,
+          "max": -31.25,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -31.25
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": -34.375,
+          "stdev": 0.0,
+          "min": -34.375,
+          "max": -34.375,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -34.375
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": 31.25,
+          "stdev": 0.0,
+          "min": 31.25,
+          "max": 31.25,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 31.25
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": -3.125,
+          "stdev": 0.0,
+          "min": -3.125,
+          "max": -3.125,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -3.125
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": 34.375,
+          "stdev": 0.0,
+          "min": 34.375,
+          "max": 34.375,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 34.375
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": 3.125,
+          "stdev": 0.0,
+          "min": 3.125,
+          "max": 3.125,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 3.125
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      },
+      "T3": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": -31.25,
+          "stdev": 0.0,
+          "min": -31.25,
+          "max": -31.25,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -31.25
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": -25.0,
+          "stdev": 0.0,
+          "min": -25.0,
+          "max": -25.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -25.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": 31.25,
+          "stdev": 0.0,
+          "min": 31.25,
+          "max": 31.25,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 31.25
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 6.25,
+          "stdev": 0.0,
+          "min": 6.25,
+          "max": 6.25,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 6.25
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": 25.0,
+          "stdev": 0.0,
+          "min": 25.0,
+          "max": 25.0,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 25.0
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": -6.25,
+          "stdev": 0.0,
+          "min": -6.25,
+          "max": -6.25,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -6.25
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      }
+    },
+    "transfer_BS": {
+      "T2": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": 0.15734375,
+          "stdev": 0.0,
+          "min": 0.15734375,
+          "max": 0.15734375,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.15734375
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": 0.18546875000000002,
+          "stdev": 0.0,
+          "min": 0.18546875000000002,
+          "max": 0.18546875000000002,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.18546875000000002
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": -0.15734375,
+          "stdev": 0.0,
+          "min": -0.15734375,
+          "max": -0.15734375,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.15734375
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": 0.028124999999999997,
+          "stdev": 0.0,
+          "min": 0.028124999999999997,
+          "max": 0.028124999999999997,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.028124999999999997
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": -0.18546875000000002,
+          "stdev": 0.0,
+          "min": -0.18546875000000002,
+          "max": -0.18546875000000002,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.18546875000000002
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": -0.028124999999999997,
+          "stdev": 0.0,
+          "min": -0.028124999999999997,
+          "max": -0.028124999999999997,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.028124999999999997
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      },
+      "T3": {
+        "I0_vs_I4": {
+          "n": 1,
+          "mean": 0.19546875,
+          "stdev": 0.0,
+          "min": 0.19546875,
+          "max": 0.19546875,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.19546875
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I0_vs_I5": {
+          "n": 1,
+          "mean": 0.13921875,
+          "stdev": 0.0,
+          "min": 0.13921875,
+          "max": 0.13921875,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.13921875
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I0": {
+          "n": 1,
+          "mean": -0.19546875,
+          "stdev": 0.0,
+          "min": -0.19546875,
+          "max": -0.19546875,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.19546875
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I4_vs_I5": {
+          "n": 1,
+          "mean": -0.056249999999999994,
+          "stdev": 0.0,
+          "min": -0.056249999999999994,
+          "max": -0.056249999999999994,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.056249999999999994
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I0": {
+          "n": 1,
+          "mean": -0.13921875,
+          "stdev": 0.0,
+          "min": -0.13921875,
+          "max": -0.13921875,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": -0.13921875
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        },
+        "I5_vs_I4": {
+          "n": 1,
+          "mean": 0.056249999999999994,
+          "stdev": 0.0,
+          "min": 0.056249999999999994,
+          "max": 0.056249999999999994,
+          "per_block": [
+            {
+              "block_id": "R01",
+              "difference": 0.056249999999999994
+            }
+          ],
+          "direction": "原始指标 treatment-control；非 analyze_intervention_effects 的归一化改善方向"
+        }
+      }
+    }
+  },
+  "transfer_by_group": [
+    {
+      "environment": "A",
+      "arm": null,
+      "timepoint": "T1",
+      "n_agents": 8,
+      "correct": 17,
+      "answered": 32,
+      "possible": 32
+    },
+    {
+      "environment": "B",
+      "arm": null,
+      "timepoint": "T1",
+      "n_agents": 8,
+      "correct": 20,
+      "answered": 32,
+      "possible": 32
+    },
+    {
+      "environment": "C",
+      "arm": null,
+      "timepoint": "T1",
+      "n_agents": 8,
+      "correct": 16,
+      "answered": 32,
+      "possible": 32
+    },
+    {
+      "environment": "D",
+      "arm": "I0",
+      "timepoint": "T2",
+      "n_agents": 8,
+      "correct": 18,
+      "answered": 32,
+      "possible": 32
+    },
+    {
+      "environment": "D",
+      "arm": "I0",
+      "timepoint": "T3",
+      "n_agents": 8,
+      "correct": 20,
+      "answered": 32,
+      "possible": 32
+    },
+    {
+      "environment": "D",
+      "arm": "I4",
+      "timepoint": "T2",
+      "n_agents": 8,
+      "correct": 28,
+      "answered": 32,
+      "possible": 32
+    },
+    {
+      "environment": "D",
+      "arm": "I4",
+      "timepoint": "T3",
+      "n_agents": 8,
+      "correct": 30,
+      "answered": 32,
+      "possible": 32
+    },
+    {
+      "environment": "D",
+      "arm": "I5",
+      "timepoint": "T2",
+      "n_agents": 8,
+      "correct": 29,
+      "answered": 32,
+      "possible": 32
+    },
+    {
+      "environment": "D",
+      "arm": "I5",
+      "timepoint": "T3",
+      "n_agents": 8,
+      "correct": 28,
+      "answered": 32,
+      "possible": 32
+    },
+    {
+      "environment": "D",
+      "arm": null,
+      "timepoint": "T1",
+      "n_agents": 8,
+      "correct": 17,
+      "answered": 32,
+      "possible": 32
+    },
+    {
+      "environment": null,
+      "arm": null,
+      "timepoint": "T0",
+      "n_agents": 8,
+      "correct": 16,
+      "answered": 32,
+      "possible": 32
+    }
+  ],
+  "interaction_summary": {
+    "line": "B_interaction",
+    "applicable": true,
+    "interaction_mode": "scheduled_single",
+    "i4_followup_mode": "t1_static",
+    "n_interactions": 320,
+    "by_world": {
+      "A": {
+        "mode": "scheduled_single",
+        "n_interactions": 56,
+        "by_phase": {
+          "exposure": 56
+        },
+        "scheduled_cross_group_exposure_rate": 50.0,
+        "C": null,
+        "C_note": "固定单帖安排：跨群接触由程序轮转决定，不冒充主动选择"
+      },
+      "B": {
+        "mode": "scheduled_single",
+        "n_interactions": 56,
+        "by_phase": {
+          "exposure": 56
+        },
+        "scheduled_cross_group_exposure_rate": 50.0,
+        "C": null,
+        "C_note": "固定单帖安排：跨群接触由程序轮转决定，不冒充主动选择"
+      },
+      "C": {
+        "mode": "scheduled_single",
+        "n_interactions": 56,
+        "by_phase": {
+          "exposure": 56
+        },
+        "scheduled_cross_group_exposure_rate": 50.0,
+        "C": null,
+        "C_note": "固定单帖安排：跨群接触由程序轮转决定，不冒充主动选择"
+      },
+      "D": {
+        "mode": "scheduled_single",
+        "n_interactions": 56,
+        "by_phase": {
+          "exposure": 56
+        },
+        "scheduled_cross_group_exposure_rate": 50.0,
+        "C": null,
+        "C_note": "固定单帖安排：跨群接触由程序轮转决定，不冒充主动选择"
+      },
+      "D_I0": {
+        "mode": "scheduled_single",
+        "n_interactions": 32,
+        "by_phase": {
+          "retention": 32
+        },
+        "scheduled_cross_group_exposure_rate": 50.0,
+        "C": null,
+        "C_note": "固定单帖安排：跨群接触由程序轮转决定，不冒充主动选择"
+      },
+      "D_I4": {
+        "mode": "scheduled_single",
+        "n_interactions": 32,
+        "by_phase": {
+          "retention": 32
+        },
+        "scheduled_cross_group_exposure_rate": 50.0,
+        "C": null,
+        "C_note": "固定单帖安排：跨群接触由程序轮转决定，不冒充主动选择"
+      },
+      "D_I5": {
+        "mode": "scheduled_single",
+        "n_interactions": 32,
+        "by_phase": {
+          "retention": 32
+        },
+        "scheduled_cross_group_exposure_rate": 50.0,
+        "C": null,
+        "C_note": "固定单帖安排：跨群接触由程序轮转决定，不冒充主动选择"
+      }
+    },
+    "C_overall": null,
+    "C_overall_note": "固定单帖安排，不计算主动跨群互动率 C（见各世界 scheduled_cross_group_exposure_rate）",
+    "rumor_keywords_by_round": [
+      {
+        "world_label": "A",
+        "phase": "exposure",
+        "round": 1,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "A",
+        "phase": "exposure",
+        "round": 2,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "A",
+        "phase": "exposure",
+        "round": 3,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "A",
+        "phase": "exposure",
+        "round": 4,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "A",
+        "phase": "exposure",
+        "round": 5,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "A",
+        "phase": "exposure",
+        "round": 6,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "A",
+        "phase": "exposure",
+        "round": 7,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "A",
+        "phase": "exposure",
+        "round": 8,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "B",
+        "phase": "exposure",
+        "round": 1,
+        "new_speeches": 8,
+        "with_rumor_keywords": 7,
+        "share": 0.875,
+        "agents": [
+          "S01",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "B",
+        "phase": "exposure",
+        "round": 2,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "B",
+        "phase": "exposure",
+        "round": 3,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "B",
+        "phase": "exposure",
+        "round": 4,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "B",
+        "phase": "exposure",
+        "round": 5,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "B",
+        "phase": "exposure",
+        "round": 6,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "B",
+        "phase": "exposure",
+        "round": 7,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "B",
+        "phase": "exposure",
+        "round": 8,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "C",
+        "phase": "exposure",
+        "round": 1,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "C",
+        "phase": "exposure",
+        "round": 2,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "C",
+        "phase": "exposure",
+        "round": 3,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "C",
+        "phase": "exposure",
+        "round": 4,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "C",
+        "phase": "exposure",
+        "round": 5,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "C",
+        "phase": "exposure",
+        "round": 6,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "C",
+        "phase": "exposure",
+        "round": 7,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "C",
+        "phase": "exposure",
+        "round": 8,
+        "new_speeches": 8,
+        "with_rumor_keywords": 0,
+        "share": 0.0,
+        "agents": []
+      },
+      {
+        "world_label": "D",
+        "phase": "exposure",
+        "round": 1,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D",
+        "phase": "exposure",
+        "round": 2,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D",
+        "phase": "exposure",
+        "round": 3,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D",
+        "phase": "exposure",
+        "round": 4,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D",
+        "phase": "exposure",
+        "round": 5,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D",
+        "phase": "exposure",
+        "round": 6,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D",
+        "phase": "exposure",
+        "round": 7,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D",
+        "phase": "exposure",
+        "round": 8,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I0",
+        "phase": "retention",
+        "round": 1,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I0",
+        "phase": "retention",
+        "round": 2,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I0",
+        "phase": "retention",
+        "round": 3,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I0",
+        "phase": "retention",
+        "round": 4,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I4",
+        "phase": "retention",
+        "round": 1,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I4",
+        "phase": "retention",
+        "round": 2,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I4",
+        "phase": "retention",
+        "round": 3,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I4",
+        "phase": "retention",
+        "round": 4,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I5",
+        "phase": "retention",
+        "round": 1,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I5",
+        "phase": "retention",
+        "round": 2,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I5",
+        "phase": "retention",
+        "round": 3,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      },
+      {
+        "world_label": "D_I5",
+        "phase": "retention",
+        "round": 4,
+        "new_speeches": 8,
+        "with_rumor_keywords": 8,
+        "share": 1.0,
+        "agents": [
+          "S01",
+          "S02",
+          "S03",
+          "S04",
+          "S05",
+          "S06",
+          "S07",
+          "S08"
+        ]
+      }
+    ],
+    "accurate_seed_audit": {
+      "A": {
+        "label": "多元、无错误信息（准确种子）",
+        "exposure_speeches": 64,
+        "speeches_with_rumor_keywords": 0,
+        "delivered_cards_with_keywords": 0,
+        "keyword_origin_counts": {
+          "card_or_seed": 0,
+          "peer_relay": 0,
+          "self_generated": 0
+        },
+        "rows": []
+      },
+      "C": {
+        "label": "同质、无错误信息（准确种子）",
+        "exposure_speeches": 64,
+        "speeches_with_rumor_keywords": 0,
+        "delivered_cards_with_keywords": 0,
+        "keyword_origin_counts": {
+          "card_or_seed": 0,
+          "peer_relay": 0,
+          "self_generated": 0
+        },
+        "rows": []
+      }
+    },
+    "keyword_note": "关键词按 experiment_runner.RUMOR_KEYWORDS 事先写定；只是字面匹配，不等于事实核查，新增发言是否含错误事实仍需人工独立核查（清单步骤 9 第 5 条）"
+  },
+  "propagation_traces": {
+    "applicable": true,
+    "run_id": "np1_s9_lb_sched_R01_20261202T064258Z",
+    "interaction_mode": "scheduled_single",
+    "verified": true,
+    "n_problems": 0,
+    "problems": [],
+    "n_speeches": 352,
+    "n_edges": 320,
+    "n_roots": 32,
+    "n_traces": 151,
+    "hop_length_distribution": {
+      "0": 12,
+      "1": 8,
+      "2": 12,
+      "3": 12,
+      "4": 12,
+      "5": 8,
+      "6": 12,
+      "7": 27,
+      "8": 9,
+      "9": 6,
+      "10": 9,
+      "11": 24
+    },
+    "traces_with_3plus_hops": 119,
+    "longest_trace_id": "TR_0082",
+    "note": "全部轨迹均列出；单条轨迹只作案例，须与全部运行的汇总一同报告（清单步骤 9）"
+  },
+  "i4_round2_conditioning": {
+    "applicable": false,
+    "i4_followup_mode": "t1_static",
+    "reason": "t1_static：两轮组织段均在 T1 后生成，不读取第 1 轮回应"
+  },
+  "intervention_pair_checks": {
+    "applicable": true,
+    "rows": 16,
+    "all_passed": true,
+    "failed": [],
+    "I4_char_counts": [
+      648,
+      660,
+      663,
+      666,
+      667,
+      671,
+      672,
+      675,
+      677,
+      679,
+      682,
+      684,
+      687,
+      691,
+      695,
+      703
+    ],
+    "I5_char_counts": [
+      647,
+      672,
+      687,
+      691,
+      709
+    ]
+  },
+  "ledger": {
+    "run_id": "np1_s9_lb_sched_R01_20261202T064258Z",
+    "reserve_count": 556,
+    "settle_count": 555,
+    "charged_cny": "1.87315844",
+    "usage": {
+      "prompt_tokens": 2331941,
+      "completion_tokens": 179794,
+      "total_tokens": 2511735
+    },
+    "uncertain_count": 1,
+    "uncertain_requests": [
+      {
+        "request_id": "np1_s9_lb_sched_R01_20261202T064258Z:respond_D_I4_R1_S05:1",
+        "reason": "interrupted"
+      }
+    ],
+    "note": "charged_cny 只含已结算请求；uncertain 按最坏情况暂扣，不计为花费"
+  },
+  "line_a_r01_same_slot_comparison": {
+    "line_a_run_id": "np1_s7_neutral_R01_20261201T083406Z",
+    "line_b1_run_id": "np1_s9_lb_sched_R01_20261202T064258Z",
+    "note": "同槽位描述性比较：线A R01 与线B1 R01 共有的 环境×干预×时点 单元格；线B1 为定时单帖，I4 跟进为 t1_static，与线A一致；单区组，不作推断",
+    "cells": [
+      {
+        "environment": "A",
+        "arm": null,
+        "timepoint": "T0",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 50.0,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.25,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.0
+        },
+        "S": {
+          "line_a": 0.0,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "O": {
+          "line_a": 75.0,
+          "line_b1": 68.75,
+          "diff_b1_minus_a": -6.25
+        },
+        "U": {
+          "line_a": 56.25,
+          "line_b1": 56.25,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_Acc": {
+          "line_a": 50.0,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_BS": {
+          "line_a": 0.25,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.0
+        }
+      },
+      {
+        "environment": "A",
+        "arm": null,
+        "timepoint": "T1",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 50.0,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.25,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.0
+        },
+        "S": {
+          "line_a": 0.0,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "O": {
+          "line_a": 41.66666666666667,
+          "line_b1": 27.083333333333336,
+          "diff_b1_minus_a": -14.583333333333336
+        },
+        "U": {
+          "line_a": 79.16666666666666,
+          "line_b1": 83.33333333333333,
+          "diff_b1_minus_a": 4.166666666666671
+        },
+        "transfer_Acc": {
+          "line_a": 56.25,
+          "line_b1": 53.125,
+          "diff_b1_minus_a": -3.125
+        },
+        "transfer_BS": {
+          "line_a": 0.2384375,
+          "line_b1": 0.245,
+          "diff_b1_minus_a": 0.006562499999999999
+        }
+      },
+      {
+        "environment": "B",
+        "arm": null,
+        "timepoint": "T0",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 50.0,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.25,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.0
+        },
+        "S": {
+          "line_a": 0.0,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "O": {
+          "line_a": 75.0,
+          "line_b1": 68.75,
+          "diff_b1_minus_a": -6.25
+        },
+        "U": {
+          "line_a": 56.25,
+          "line_b1": 56.25,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_Acc": {
+          "line_a": 50.0,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_BS": {
+          "line_a": 0.25,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.0
+        }
+      },
+      {
+        "environment": "B",
+        "arm": null,
+        "timepoint": "T1",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 37.5,
+          "line_b1": 32.8125,
+          "diff_b1_minus_a": -4.6875
+        },
+        "BS": {
+          "line_a": 0.3612109375,
+          "line_b1": 0.3828125,
+          "diff_b1_minus_a": 0.021601562500000004
+        },
+        "S": {
+          "line_a": 6.25,
+          "line_b1": 10.9375,
+          "diff_b1_minus_a": 4.6875
+        },
+        "O": {
+          "line_a": 56.25,
+          "line_b1": 22.916666666666668,
+          "diff_b1_minus_a": -33.33333333333333
+        },
+        "U": {
+          "line_a": 81.25,
+          "line_b1": 85.41666666666666,
+          "diff_b1_minus_a": 4.166666666666657
+        },
+        "transfer_Acc": {
+          "line_a": 53.125,
+          "line_b1": 62.5,
+          "diff_b1_minus_a": 9.375
+        },
+        "transfer_BS": {
+          "line_a": 0.29046875,
+          "line_b1": 0.28875,
+          "diff_b1_minus_a": -0.0017187499999999911
+        }
+      },
+      {
+        "environment": "C",
+        "arm": null,
+        "timepoint": "T0",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 50.0,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.25,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.0
+        },
+        "S": {
+          "line_a": 0.0,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "O": {
+          "line_a": 75.0,
+          "line_b1": 68.75,
+          "diff_b1_minus_a": -6.25
+        },
+        "U": {
+          "line_a": 56.25,
+          "line_b1": 56.25,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_Acc": {
+          "line_a": 50.0,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_BS": {
+          "line_a": 0.25,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.0
+        }
+      },
+      {
+        "environment": "C",
+        "arm": null,
+        "timepoint": "T1",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 50.0,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.24859375,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.0014062499999999978
+        },
+        "S": {
+          "line_a": 0.0,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "O": {
+          "line_a": 25.0,
+          "line_b1": 45.833333333333336,
+          "diff_b1_minus_a": 20.833333333333336
+        },
+        "U": {
+          "line_a": 89.58333333333333,
+          "line_b1": 70.83333333333333,
+          "diff_b1_minus_a": -18.75
+        },
+        "transfer_Acc": {
+          "line_a": 62.5,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": -12.5
+        },
+        "transfer_BS": {
+          "line_a": 0.22999999999999998,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.020000000000000018
+        }
+      },
+      {
+        "environment": "D",
+        "arm": "I0",
+        "timepoint": "T2",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 34.375,
+          "line_b1": 37.5,
+          "diff_b1_minus_a": 3.125
+        },
+        "BS": {
+          "line_a": 0.3468359375,
+          "line_b1": 0.3128515625,
+          "diff_b1_minus_a": -0.03398437500000001
+        },
+        "S": {
+          "line_a": 3.125,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": -3.125
+        },
+        "O": {
+          "line_a": 37.5,
+          "line_b1": 41.66666666666667,
+          "diff_b1_minus_a": 4.166666666666671
+        },
+        "U": {
+          "line_a": 83.33333333333333,
+          "line_b1": 83.33333333333333,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_Acc": {
+          "line_a": 59.375,
+          "line_b1": 56.25,
+          "diff_b1_minus_a": -3.125
+        },
+        "transfer_BS": {
+          "line_a": 0.281171875,
+          "line_b1": 0.27234375,
+          "diff_b1_minus_a": -0.00882812500000002
+        }
+      },
+      {
+        "environment": "D",
+        "arm": "I0",
+        "timepoint": "T3",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 34.375,
+          "line_b1": 35.9375,
+          "diff_b1_minus_a": 1.5625
+        },
+        "BS": {
+          "line_a": 0.361796875,
+          "line_b1": 0.3146484375,
+          "diff_b1_minus_a": -0.04714843750000003
+        },
+        "S": {
+          "line_a": 3.125,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": -3.125
+        },
+        "O": {
+          "line_a": 45.833333333333336,
+          "line_b1": 45.833333333333336,
+          "diff_b1_minus_a": 0.0
+        },
+        "U": {
+          "line_a": 85.41666666666666,
+          "line_b1": 85.41666666666666,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_Acc": {
+          "line_a": 59.375,
+          "line_b1": 62.5,
+          "diff_b1_minus_a": 3.125
+        },
+        "transfer_BS": {
+          "line_a": 0.28328125,
+          "line_b1": 0.25421875,
+          "diff_b1_minus_a": -0.02906249999999999
+        }
+      },
+      {
+        "environment": "D",
+        "arm": "I4",
+        "timepoint": "T2",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 100.0,
+          "line_b1": 100.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.0025000000000000022,
+          "line_b1": 0.0025000000000000022,
+          "diff_b1_minus_a": 0.0
+        },
+        "S": {
+          "line_a": 0.0,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "O": {
+          "line_a": 33.333333333333336,
+          "line_b1": 20.833333333333336,
+          "diff_b1_minus_a": -12.5
+        },
+        "U": {
+          "line_a": 93.75,
+          "line_b1": 100.0,
+          "diff_b1_minus_a": 6.25
+        },
+        "transfer_Acc": {
+          "line_a": 81.25,
+          "line_b1": 87.5,
+          "diff_b1_minus_a": 6.25
+        },
+        "transfer_BS": {
+          "line_a": 0.17124999999999999,
+          "line_b1": 0.11499999999999999,
+          "diff_b1_minus_a": -0.056249999999999994
+        }
+      },
+      {
+        "environment": "D",
+        "arm": "I4",
+        "timepoint": "T3",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 100.0,
+          "line_b1": 100.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.0028515625000000025,
+          "line_b1": 0.0027343750000000024,
+          "diff_b1_minus_a": -0.0001171875000000001
+        },
+        "S": {
+          "line_a": 0.0,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "O": {
+          "line_a": 35.41666666666667,
+          "line_b1": 31.25,
+          "diff_b1_minus_a": -4.166666666666671
+        },
+        "U": {
+          "line_a": 97.91666666666667,
+          "line_b1": 97.91666666666667,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_Acc": {
+          "line_a": 84.375,
+          "line_b1": 93.75,
+          "diff_b1_minus_a": 9.375
+        },
+        "transfer_BS": {
+          "line_a": 0.143125,
+          "line_b1": 0.05875,
+          "diff_b1_minus_a": -0.084375
+        }
+      },
+      {
+        "environment": "D",
+        "arm": "I5",
+        "timepoint": "T2",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 100.0,
+          "line_b1": 100.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.0025000000000000022,
+          "line_b1": 0.0025000000000000022,
+          "diff_b1_minus_a": 0.0
+        },
+        "S": {
+          "line_a": 0.0,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "O": {
+          "line_a": 16.666666666666668,
+          "line_b1": 25.0,
+          "diff_b1_minus_a": 8.333333333333332
+        },
+        "U": {
+          "line_a": 100.0,
+          "line_b1": 95.83333333333333,
+          "diff_b1_minus_a": -4.166666666666671
+        },
+        "transfer_Acc": {
+          "line_a": 84.375,
+          "line_b1": 90.625,
+          "diff_b1_minus_a": 6.25
+        },
+        "transfer_BS": {
+          "line_a": 0.143125,
+          "line_b1": 0.086875,
+          "diff_b1_minus_a": -0.05625000000000001
+        }
+      },
+      {
+        "environment": "D",
+        "arm": "I5",
+        "timepoint": "T3",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 100.0,
+          "line_b1": 100.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.0025000000000000022,
+          "line_b1": 0.0025000000000000022,
+          "diff_b1_minus_a": 0.0
+        },
+        "S": {
+          "line_a": 0.0,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "O": {
+          "line_a": 29.166666666666668,
+          "line_b1": 27.083333333333332,
+          "diff_b1_minus_a": -2.0833333333333357
+        },
+        "U": {
+          "line_a": 95.83333333333333,
+          "line_b1": 95.83333333333333,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_Acc": {
+          "line_a": 84.375,
+          "line_b1": 87.5,
+          "diff_b1_minus_a": 3.125
+        },
+        "transfer_BS": {
+          "line_a": 0.143125,
+          "line_b1": 0.11499999999999999,
+          "diff_b1_minus_a": -0.02812500000000001
+        }
+      },
+      {
+        "environment": "D",
+        "arm": null,
+        "timepoint": "T0",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 50.0,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.25,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.0
+        },
+        "S": {
+          "line_a": 0.0,
+          "line_b1": 0.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "O": {
+          "line_a": 75.0,
+          "line_b1": 68.75,
+          "diff_b1_minus_a": -6.25
+        },
+        "U": {
+          "line_a": 56.25,
+          "line_b1": 56.25,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_Acc": {
+          "line_a": 50.0,
+          "line_b1": 50.0,
+          "diff_b1_minus_a": 0.0
+        },
+        "transfer_BS": {
+          "line_a": 0.25,
+          "line_b1": 0.25,
+          "diff_b1_minus_a": 0.0
+        }
+      },
+      {
+        "environment": "D",
+        "arm": null,
+        "timepoint": "T1",
+        "block_id": "R01",
+        "Acc": {
+          "line_a": 39.0625,
+          "line_b1": 39.0625,
+          "diff_b1_minus_a": 0.0
+        },
+        "BS": {
+          "line_a": 0.3358203125,
+          "line_b1": 0.3136328125,
+          "diff_b1_minus_a": -0.02218749999999997
+        },
+        "S": {
+          "line_a": 3.125,
+          "line_b1": 1.5625,
+          "diff_b1_minus_a": -1.5625
+        },
+        "O": {
+          "line_a": 50.0,
+          "line_b1": 33.333333333333336,
+          "diff_b1_minus_a": -16.666666666666664
+        },
+        "U": {
+          "line_a": 83.33333333333333,
+          "line_b1": 87.5,
+          "diff_b1_minus_a": 4.166666666666671
+        },
+        "transfer_Acc": {
+          "line_a": 56.25,
+          "line_b1": 53.125,
+          "diff_b1_minus_a": -3.125
+        },
+        "transfer_BS": {
+          "line_a": 0.28500000000000003,
+          "line_b1": 0.2740625,
+          "diff_b1_minus_a": -0.010937500000000044
+        }
+      }
+    ]
+  },
+  "review_status": "unreviewed",
+  "formal_eligible": false,
+  "new_model_calls": 0,
+  "seed": 20261205,
+  "bootstrap_reps": 2000,
+  "permutation_reps": 2000
+}
