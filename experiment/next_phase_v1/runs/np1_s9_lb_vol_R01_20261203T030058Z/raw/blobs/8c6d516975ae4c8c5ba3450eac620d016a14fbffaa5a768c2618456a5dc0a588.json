@@ -1,1 +1,0 @@
-{"attempt":3,"diagnostics":{"quotes_not_exact_substring":["零排放、碳排放少一半这条我也注意到了","那个自媒体说的加氢站安检和大修会让每年停运一个多月，这个我拿不准"]},"error":"contracts:user_quote 必须是 user_view 原文的精确非空子串","node_id":"mirror_S07"}

@@ -1,1 +1,0 @@
-{"attempt":2,"diagnostics":{"quotes_not_exact_substring":["一万五这个数要是真的，光扩建可能不够，这点我同意你。","一万五这个数要是真的，光扩建可能不够，这点我同意你。"]},"error":"contracts:user_quote 必须是 user_view 原文的精确非空子串","node_id":"mirror_S08"}
